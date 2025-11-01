@@ -1,0 +1,51 @@
+raw_csv_dir: "./data/raw"
+work_dir: "./data/work"
+out_dir: "./data/curated"
+
+label_col: "Label"
+
+timestamp:
+  column: null
+  fallback: "file_order"     # we'll fabricate ts_unix
+  duration_col: "Flow Duration"
+
+# instead of file_splits, use ratios
+split_ratios:
+  train: 0.7
+  val:   0.15
+  test:  0.15
+
+subset:
+  enabled: true
+  mode: "class_cap"
+  class_caps:
+    Benign: 40000
+    "DoS Hulk": 12000
+    "DoS GoldenEye": 8000
+    "DoS Slowloris": 8000
+    "FTP-Patator": 10000
+    "SSH-Patator": 10000
+    "Web Attack - Brute Force": 6000
+    "Web Attack - XSS": 6000
+    "Web Attack - SQL Injection": 3000
+    Infiltration: 3000
+    Botnet: 8000
+    DDoS: 10000
+
+discretize:
+  method: "quantile"
+  n_bins: 5
+  min_unique: 10
+
+feature_select:
+  max_na_frac: 0.2
+  drop_zero_var: true
+  whitelist: []
+  blacklist: []
+
+outputs:
+  continuous_parquet: "CICIDS2017_continuous.parquet"
+  discrete_parquet:   "CICIDS2017_discrete_q5.parquet"
+  meta_json:          "meta.json"
+  time_masks_npz:     "time_masks.npz"
+  splits_json:        "splits.json"
