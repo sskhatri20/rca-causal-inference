@@ -300,4 +300,31 @@ import json
 with open('results/notears_timing.json', 'w') as f:
     json.dump(timing_info, f, indent=2)
 print("\n✓ Saved timing info to: results/notears_timing.json")
-# End of run_notears_cicids.py
+
+# ========== EXPLANATION OF NOTEARS ALGORITHM ==========
+"""
+NOTEARS (Non-combinatorial Optimization via Trace Exponential and Augmented lagRangian)
+
+Key Idea:
+Traditional causal discovery methods search through combinatorially many DAGs.
+NOTEARS reformulates the problem as continuous optimization with a constraint
+that ensures the learned graph is acyclic (DAG = Directed Acyclic Graph).
+
+How it works:
+1. Start with a weight matrix W where W[i,j] represents edge weight from i to j
+2. Optimize W to fit the data (minimize loss function)
+3. Ensure acyclicity using constraint: trace(e^(W⊙W)) - d = 0
+   (This constraint is 0 if and only if W represents a DAG)
+4. Use L1 penalty to encourage sparsity (fewer edges)
+5. Return W, threshold small weights to get final graph
+
+Advantages:
+- Fast (polynomial time vs exponential for combinatorial methods)
+- Scalable to larger graphs (~50 variables)
+- Finds continuous edge weights, not just binary edges
+
+Limitations:
+- Assumes linear relationships
+- Sensitive to data scale (hence standardization)
+- May not capture all types of causal relationships
+"""
