@@ -52,7 +52,7 @@ data = data.select_dtypes(include=["number"])
 protect_cols = ["label", "ts_unix"]
 feature_cols = [c for c in data.columns if c not in protect_cols]
 
-MAX_VARS = 15
+MAX_VARS = 30
 print(f"Selecting top {MAX_VARS} features by variance...")
 
 if len(feature_cols) > MAX_VARS:
@@ -98,9 +98,10 @@ print("STEP 4: RUNNING NOTEARS ALGORITHM")
 print("="*70)
 
 threshold = 0.3
+iterations = 500
 print(f"Parameters:")
 print(f"  - Threshold: {threshold}")
-print(f"  - Max iterations: 100")
+print(f"  - Max iterations: {iterations}")
 print(f"  - Variables: {len(data.columns)}")
 print(f"  - Samples: {len(data):,}")
 
@@ -122,7 +123,7 @@ try:
     # But we can track total time
     sm = from_numpy(
         data.values,
-        max_iter=100,
+        max_iter=iterations,
         h_tol=1e-8,
         w_threshold=threshold
     )

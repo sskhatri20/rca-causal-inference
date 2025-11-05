@@ -1,0 +1,16 @@
+,flow_duration,fwd_iat_total,bwd_iat_total,flow_iat_max,fwd_iat_max,idle_max,idle_mean,bwd_iat_max,idle_min,fwd_iat_mean,bwd_iat_mean,fwd_iat_min,bwd_iat_min,flow_iat_std,flow_iat_mean
+flow_duration,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1
+fwd_iat_total,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+bwd_iat_total,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0
+flow_iat_max,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1
+fwd_iat_max,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1
+idle_max,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+idle_mean,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+bwd_iat_max,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+idle_min,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0
+fwd_iat_mean,0,1,0,0,0,0,0,0,0,0,0,1,0,0,1
+bwd_iat_mean,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1
+fwd_iat_min,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1
+bwd_iat_min,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1
+flow_iat_std,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1
+flow_iat_mean,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
