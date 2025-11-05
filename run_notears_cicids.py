@@ -52,9 +52,10 @@ data = data.select_dtypes(include=["number"])
 protect_cols = ["label", "ts_unix"]
 feature_cols = [c for c in data.columns if c not in protect_cols]
 
-MAX_VARS = 30
-threshold = 0.3
+MAX_VARS = 20
+threshold = 0.5
 iterations = 300
+h_tolr = 1e-8
 
 print(f"Selecting top {MAX_VARS} features by variance...")
 
@@ -125,7 +126,7 @@ try:
     sm = from_numpy(
         data.values,
         max_iter=iterations,
-        h_tol=1e-8,
+        h_tol=h_tolr,
         w_threshold=threshold
     )
     
@@ -155,6 +156,52 @@ except Exception as e:
     except Exception as e2:
         print(f"✗ Still failed: {e2}")
         exit(1)
+
+# ========== check if graph is DAG ========== 
+
+# Add this right after: sm = from_numpy(...)
+
+# ========== DAG VERIFICATION ==========
+print("\n" + "="*70)
+print("DAG VERIFICATION")
+print("="*70)
+
+# Build NetworkX graph from NOTEARS result
+
+G_verify = nx.DiGraph()
+
+# Add nodes
+for i, col in enumerate(data.columns):
+    G_verify.add_node(col)
+
+# Add edges
+for edge in sm.edges():
+    source = data.columns[edge[0]]
+    target = data.columns[edge[1]]
+    G_verify.add_edge(source, target)
+
+# Check if it's a DAG
+is_dag = nx.is_directed_acyclic_graph(G_verify)
+
+print(f"\n✓ Graph has {G_verify.number_of_nodes()} nodes")
+print(f"✓ Graph has {G_verify.number_of_edges()} edges")
+
+if is_dag:
+    print("✅ SUCCESS: Graph IS a valid DAG (no cycles)")
+else:
+    print("❌ WARNING: Graph is NOT a DAG (contains cycles)")
+    print("\nFinding cycles...")
+    try:
+        cycle = nx.find_cycle(G_verify)
+        print(f"Example cycle found ({len(cycle)} edges):")
+        for i, (src, tgt) in enumerate(cycle[:5], 1):  # Show first 5 edges
+            print(f"  {i}. {src} -> {tgt}")
+        if len(cycle) > 5:
+            print(f"  ... and {len(cycle) - 5} more edges in cycle")
+    except nx.NetworkXNoCycle:
+        print("  (Could not extract cycle)")
+
+print("="*70)
 
 # ========== STEP 5: EXTRACT EDGES ==========
 print("\n" + "="*70)
