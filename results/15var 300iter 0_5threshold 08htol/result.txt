@@ -1,0 +1,119 @@
+Importing causalnex...
+✓ causalnex imported successfully
+
+======================================================================
+STEP 1: LOADING DATA
+======================================================================
+✓ Loaded 170,366 rows, 71 columns
+⏱️  Time taken: 0.09 seconds
+
+======================================================================
+STEP 2: FEATURE SELECTION
+======================================================================
+Selecting top 15 features by variance...
+✓ Selected features: ['flow_duration', 'fwd_iat_total', 'bwd_iat_total', 'flow_iat_max', 'fwd_iat_max', 'idle_max', 'idle_mean', 'bwd_iat_max', 'idle_min', 'fwd_iat_mean', 'bwd_iat_mean', 'fwd_iat_min', 'bwd_iat_min', 'flow_iat_std', 'flow_iat_mean']  
+⏱️  Time taken: 0.39 seconds
+
+======================================================================
+STEP 3: DATA PREPROCESSING
+======================================================================
+  - Handling missing values...
+  - Standardizing data (z-score normalization)...
+✓ Data shape: (170366, 15)
+✓ Data range: [-0.39, 28.32]
+⏱️  Time taken: 0.19 seconds
+
+======================================================================
+STEP 4: RUNNING NOTEARS ALGORITHM
+======================================================================
+Parameters:
+  - Threshold: 0.5
+  - Max iterations: 300
+  - Variables: 15
+  - Samples: 170,366
+
+⏱️  Estimated time: 383.3-766.6 minutes
+⏱️  Started at: 12:27:56
+
+🔄 Running NOTEARS optimization...
+   (This is the slowest step - please be patient)
+
+✓ NOTEARS completed successfully!
+⏱️  Actual time taken: 48.18 minutes (2891.1 seconds)
+✓ Graph type: <class 'causalnex.structure.structuremodel.StructureModel'>
+✓ Number of nodes: 15
+✓ Number of edges: 20
+
+======================================================================
+DAG VERIFICATION
+======================================================================
+
+✓ Graph has 15 nodes
+✓ Graph has 20 edges
+✅ SUCCESS: Graph IS a valid DAG (no cycles)
+======================================================================
+
+======================================================================
+STEP 5: EXTRACTING EDGES
+======================================================================
+✓ Extracted 20 edges
+⏱️  Time taken: 0.00 seconds
+
+======================================================================
+DISCOVERED CAUSAL EDGES (Top 20 by weight)
+======================================================================
+   1. fwd_iat_mean                   -> flow_iat_mean                  (weight:  2.9891)
+   2. fwd_iat_mean                   -> fwd_iat_total                  (weight:  2.1205)
+   3. fwd_iat_min                    -> fwd_iat_total                  (weight: -1.7959)
+   4. fwd_iat_min                    -> flow_iat_mean                  (weight: -1.2570)
+   5. flow_iat_std                   -> flow_iat_mean                  (weight: -1.2326)
+   6. flow_iat_max                   -> flow_iat_mean                  (weight:  0.9159)
+   7. flow_iat_std                   -> fwd_iat_max                    (weight:  0.8866)
+   8. fwd_iat_total                  -> flow_duration                  (weight:  0.8792)
+   9. fwd_iat_mean                   -> fwd_iat_min                    (weight:  0.8575)
+  10. bwd_iat_mean                   -> bwd_iat_min                    (weight:  0.8538)
+  11. fwd_iat_max                    -> flow_iat_max                   (weight:  0.8211)
+  12. flow_iat_std                   -> bwd_iat_mean                   (weight:  0.8132)
+  13. flow_duration                  -> bwd_iat_total                  (weight:  0.8088)
+  14. idle_max                       -> idle_mean                      (weight:  0.7859)
+  15. bwd_iat_max                    -> idle_max                       (weight:  0.7831)
+  16. idle_mean                      -> idle_min                       (weight:  0.7825)
+  17. idle_min                       -> flow_iat_std                   (weight:  0.6829)
+  18. bwd_iat_min                    -> fwd_iat_mean                   (weight:  0.5973)
+  19. fwd_iat_total                  -> flow_iat_mean                  (weight: -0.5664)
+  20. flow_duration                  -> flow_iat_mean                  (weight:  0.5497)
+
+======================================================================
+STEP 6: SAVING RESULTS
+======================================================================
+✓ Saved: results/notears_adj.csv
+✓ Saved: results/notears_edges.csv
+⏱️  Time taken: 0.01 seconds
+
+======================================================================
+STEP 7: GENERATING VISUALIZATION
+======================================================================
+✓ Saved: results/notears_graph.png
+⏱️  Time taken: 0.58 seconds
+
+======================================================================
+✅ NOTEARS CAUSAL DISCOVERY COMPLETED!
+======================================================================
+Variables analyzed: 15
+Edges discovered: 20
+Graph density: 0.095
+
+⏱️  TOTAL TIME: 48.21 minutes (2892.4 seconds)
+⏱️  Finished at: 13:16:08
+
+Time breakdown:
+  - NOTEARS optimization: 48.18 min (100.0%)
+  - Other steps: 0.02 min (0.0%)
+
+Output files in results/ folder:
+  1. notears_adj.csv - Binary adjacency matrix
+  2. notears_edges.csv - Edge list with weights
+  3. notears_graph.png - Visual representation
+======================================================================
+
+✓ Saved timing info to: results/notears_timing.json
