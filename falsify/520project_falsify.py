@@ -7,9 +7,9 @@ Original file is located at
     https://colab.research.google.com/drive/1UVrQ5MviGK0Bc88U-hyj_l-0mGuU-rMU
 """
 
-print("Installing required packages...")
-!pip install dowhy pandas numpy matplotlib networkx scikit-learn -q
-print("✓ Installation complete!")
+# print("Installing required packages...")
+# !pip install dowhy pandas numpy matplotlib networkx scikit-learn -q
+# print("✓ Installation complete!")
 
 import numpy as np
 import pandas as pd
@@ -309,6 +309,8 @@ print("  3. Calculate p-values for falsification")
 print("\n⏱️  Started at:", pd.Timestamp.now().strftime('%H:%M:%S'))
 print("(This will take 5-10 minutes...)\n")
 
+n_perm = 20
+
 import time
 start_time = time.time()
 
@@ -316,7 +318,7 @@ start_time = time.time()
 result = falsify_graph(
     G,                                    # Your NOTEARS graph
     data,                                  # Your data
-    n_permutations=100,                    # Test 100 random permutations
+    n_permutations=n_perm,                    # Test 100 random permutations
     independence_test=gcm,                 # Use GCM for unconditional tests
     conditional_independence_test=gcm,     # Use GCM for conditional tests
     plot_histogram=True                    # Show the histogram plot
@@ -380,7 +382,7 @@ start_time = time.time()
 result_with_suggestions = falsify_graph(
     G,
     data,
-    n_permutations=100,
+    n_permutations=n_perm,
     independence_test=gcm,
     conditional_independence_test=gcm,
     plot_histogram=True,
