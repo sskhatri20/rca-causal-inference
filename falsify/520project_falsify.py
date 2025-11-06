@@ -14,7 +14,10 @@ Original file is located at
 import numpy as np
 import pandas as pd
 import networkx as nx
+import matplotlib as mplt
 import matplotlib.pyplot as plt
+plt.ioff()  # Turn off interactive mode
+mplt.use('Agg')  # Use non-interactive backend
 from sklearn.ensemble import GradientBoostingRegressor
 from dowhy.gcm.falsify import FalsifyConst, falsify_graph, plot_local_insights, run_validations, apply_suggestions
 from dowhy.gcm.independence_test.generalised_cov_measure import generalised_cov_based
@@ -31,12 +34,12 @@ print("LOADING DATA AND NOTEARS GRAPH")
 print("="*70)
 
 # Load data
-data = pd.read_parquet('CICIDS2017_continuous.parquet')
+data = pd.read_parquet('data/curated/CICIDS2017_continuous.parquet')
 data = data.drop(columns=['label_text'], errors='ignore')
 data = data.select_dtypes(include=['number'])
 
 # Load adjacency matrix
-adj_matrix = pd.read_csv('notears_adj.csv', index_col=0)
+adj_matrix = pd.read_csv('falsify/notears_adj.csv', index_col=0)
 
 # Keep only variables in graph
 graph_vars = list(adj_matrix.columns)
@@ -44,8 +47,8 @@ data = data[graph_vars]
 data = data.fillna(data.mean())
 
 # Optional: Set to None to use all data, or a number to sample
-MAX_SAMPLES = None  # Change this to use all data
-# MAX_SAMPLES = 5000  # Or keep this for faster testing
+# MAX_SAMPLES = None  # Change this to use all data
+MAX_SAMPLES = 500  # Or keep this for faster testing
 
 if MAX_SAMPLES and len(data) > MAX_SAMPLES:
     data = data.sample(n=MAX_SAMPLES, random_state=42)
@@ -241,7 +244,7 @@ if not is_dag:
 # ========== VISUALIZE WITHOUT PYGRAPHVIZ ==========
 print("\nVisualizing graph with matplotlib...")
 
-import matplotlib.pyplot as plt
+# import matplotlib.pyplot as plt
 
 plt.figure(figsize=(12, 10))
 pos = nx.spring_layout(G, k=2, iterations=50, seed=42)
@@ -309,7 +312,7 @@ print("  3. Calculate p-values for falsification")
 print("\n⏱️  Started at:", pd.Timestamp.now().strftime('%H:%M:%S'))
 print("(This will take 5-10 minutes...)\n")
 
-n_perm = 20
+n_perm = 1
 
 import time
 start_time = time.time()
