@@ -27,6 +27,14 @@ from dowhy.gcm.ml import SklearnRegressionModel
 import warnings
 warnings.filterwarnings('ignore')
 
+def save_current_figure(filename):
+    """Save current matplotlib figure and close it"""
+    if plt.get_fignums():
+        plt.savefig(filename, dpi=300, bbox_inches='tight')
+        plt.close()
+        print(f"✓ Saved: {filename}")
+
+
 print("✓ Libraries imported (exact imports from DoWhy docs)")
 
 print("\n" + "="*70)
@@ -47,8 +55,8 @@ data = data[graph_vars]
 data = data.fillna(data.mean())
 
 # Optional: Set to None to use all data, or a number to sample
-# MAX_SAMPLES = None  # Change this to use all data
-MAX_SAMPLES = 500  # Or keep this for faster testing
+MAX_SAMPLES = None  # Change this to use all data
+# MAX_SAMPLES = 500  # Or keep this for faster testing
 
 if MAX_SAMPLES and len(data) > MAX_SAMPLES:
     data = data.sample(n=MAX_SAMPLES, random_state=42)
@@ -197,7 +205,8 @@ if not is_dag and 'all_cycles' in locals() and all_cycles:
               fontsize=14, fontweight='bold', color='red')
     plt.axis('off')
     plt.tight_layout()
-    plt.show()
+    # Then replace all plt.show() with:
+    save_current_figure('your_filename1.png')
 
     print(f"   Red edges are part of cycles")
 
@@ -254,14 +263,15 @@ nx.draw(G, pos, with_labels=True, node_color='lightblue',
         width=1.5, connectionstyle='arc3,rad=0.1')
 plt.title("NOTEARS Graph (Cycles Removed)", fontsize=14, fontweight='bold')
 plt.tight_layout()
-plt.show()
+# Then replace all plt.show() with:
+save_current_figure('your_filename2.png')
 
 print("\n✓ Ready for falsification")
 
-# Visualize
-from dowhy.gcm.util import plot
-print("\nVisualizing graph...")
-plot(G)
+# # Visualize
+# from dowhy.gcm.util import plot
+# print("\nVisualizing graph...")
+# plot(G)
 
 # ========== CELL 5: Define Independence Test (FROM DOCS) ==========
 """
@@ -312,7 +322,7 @@ print("  3. Calculate p-values for falsification")
 print("\n⏱️  Started at:", pd.Timestamp.now().strftime('%H:%M:%S'))
 print("(This will take 5-10 minutes...)\n")
 
-n_perm = 1
+n_perm = 50
 
 import time
 start_time = time.time()
@@ -326,6 +336,13 @@ result = falsify_graph(
     conditional_independence_test=gcm,     # Use GCM for conditional tests
     plot_histogram=True                    # Show the histogram plot
 )
+
+# Save any plots created by falsify_graph
+for i, fignum in enumerate(plt.get_fignums()):
+    plt.figure(fignum)
+    plt.savefig(f'falsify_histogram_{i}.png', dpi=300, bbox_inches='tight')
+    plt.close()
+print("✓ Saved falsification plots")
 
 elapsed = time.time() - start_time
 print(f"\n⏱️  Completed in {elapsed/60:.2f} minutes")
