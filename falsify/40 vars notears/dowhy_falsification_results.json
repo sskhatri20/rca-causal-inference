@@ -1,0 +1,15 @@
+{
+  "original_graph": {
+    "nodes": 40,
+    "edges": 267,
+    "is_dag": true
+  },
+  "falsification": {
+    "falsifiable": true,
+    "falsified": true
+  },
+  "refined_graph": {
+    "edges": 100,
+    "edges_removed": 167
+  }
+}

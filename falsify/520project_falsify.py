@@ -55,8 +55,9 @@ data = data[graph_vars]
 data = data.fillna(data.mean())
 
 # Optional: Set to None to use all data, or a number to sample
-MAX_SAMPLES = None  # Change this to use all data
-# MAX_SAMPLES = 500  # Or keep this for faster testing
+# MAX_SAMPLES = None  # Change this to use all data
+MAX_SAMPLES = 50000  # Or keep this for faster testing
+n_perm = 200  # Number of permutations for falsification tests
 
 if MAX_SAMPLES and len(data) > MAX_SAMPLES:
     data = data.sample(n=MAX_SAMPLES, random_state=42)
@@ -321,8 +322,6 @@ print("  2. Run permutation tests (baseline)")
 print("  3. Calculate p-values for falsification")
 print("\n⏱️  Started at:", pd.Timestamp.now().strftime('%H:%M:%S'))
 print("(This will take 5-10 minutes...)\n")
-
-n_perm = 50
 
 import time
 start_time = time.time()

@@ -1,0 +1,152 @@
+Importing causalnex...
+✓ causalnex imported successfully
+
+======================================================================
+STEP 1: LOADING DATA
+======================================================================
+✓ Loaded 170,366 rows, 71 columns
+⏱️  Time taken: 0.11 seconds
+
+======================================================================
+STEP 2: FEATURE SELECTION
+======================================================================
+Selecting top 70 features by variance...
+✓ Selected features: ['destination_port', 'flow_duration', 'total_fwd_packets', 'total_backward_packets', 'total_length_of_fwd_packets', 'total_length_of_bwd_packets', 'fwd_packet_length_max', 'fwd_packet_length_min', 'fwd_packet_length_mean', 'fwd_packet_length_std', 'bwd_packet_length_max', 'bwd_packet_length_min', 'bwd_packet_length_mean', 'bwd_packet_length_std', 'flow_bytes_s', 'flow_packets_s', 'flow_iat_mean', 'flow_iat_std', 'flow_iat_max', 'flow_iat_min', 'fwd_iat_total', 'fwd_iat_mean', 'fwd_iat_std', 'fwd_iat_max', 'fwd_iat_min', 'bwd_iat_total', 'bwd_iat_mean', 'bwd_iat_std', 'bwd_iat_max', 'bwd_iat_min', 'fwd_psh_flags', 'fwd_header_length', 'bwd_header_length', 'fwd_packets_s', 'bwd_packets_s', 'min_packet_length', 'max_packet_length', 'packet_length_mean', 'packet_length_std', 'packet_length_variance', 'fin_flag_count', 'syn_flag_count', 'rst_flag_count', 'psh_flag_count', 'ack_flag_count', 'urg_flag_count', 'ece_flag_count', 'down_up_ratio', 'average_packet_size', 'avg_fwd_segment_size', 'avg_bwd_segment_size', 'fwd_header_length_1', 'subflow_fwd_packets', 'subflow_fwd_bytes', 'subflow_bwd_packets', 'subflow_bwd_bytes', 'init_win_bytes_forward', 'init_win_bytes_backward', 'act_data_pkt_fwd', 'min_seg_size_forward', 'active_mean', 'active_std', 'active_max', 'active_min', 'idle_mean', 'idle_std', 'idle_max', 'idle_min']
+⏱️  Time taken: 0.15 seconds
+
+======================================================================
+STEP 3: DATA PREPROCESSING
+======================================================================
+  - Handling missing values...
+  - Standardizing data (z-score normalization)...
+✓ Data shape: (170366, 68)
+✓ Data range: [-4.03, 183.62]
+⏱️  Time taken: 1.17 seconds
+
+======================================================================
+STEP 4: RUNNING NOTEARS ALGORITHM
+======================================================================
+Parameters:
+  - Threshold: 0.5
+  - Max iterations: 1000
+  - Variables: 68
+  - Samples: 170,366
+
+⏱️  Estimated time: 7877.7-15755.4 minutes
+⏱️  Started at: 14:29:51
+
+🔄 Running NOTEARS optimization...
+   (This is the slowest step - please be patient)
+D:\UIC study\520\cs520-project\venv\lib\site-packages\scipy\linalg\_matfuncs.py:373: RuntimeWarning: overflow encountered in matmul
+  eAw = eAw @ eAw
+D:\UIC study\520\cs520-project\venv\lib\site-packages\scipy\linalg\_matfuncs.py:373: RuntimeWarning: invalid value encountered in matmul
+  eAw = eAw @ eAw
+D:\UIC study\520\cs520-project\venv\lib\site-packages\causalnex\structure\notears.py:436: UserWarning: Failed to converge. Consider increasing max_iter.
+  warnings.warn("Failed to converge. Consider increasing max_iter.")
+
+✓ NOTEARS completed successfully!
+⏱️  Actual time taken: 537.85 minutes (32270.9 seconds)
+✓ Graph type: <class 'causalnex.structure.structuremodel.StructureModel'>
+✓ Number of nodes: 68
+✓ Number of edges: 419
+
+======================================================================
+DAG VERIFICATION
+======================================================================
+
+✓ Graph has 68 nodes
+✓ Graph has 419 edges
+✅ SUCCESS: Graph IS a valid DAG (no cycles)
+======================================================================
+
+======================================================================
+STEP 5: EXTRACTING EDGES
+======================================================================
+✓ Extracted 419 edges
+⏱️  Time taken: 0.00 seconds
+
+======================================================================
+DISCOVERED CAUSAL EDGES (Top 20 by weight)
+======================================================================
+   1. subflow_fwd_packets            -> min_seg_size_forward           (weight: -18.7225)
+   2. total_fwd_packets              -> min_seg_size_forward           (weight: -18.7219)
+   3. act_data_pkt_fwd               -> min_seg_size_forward           (weight: 13.2408)
+   4. fwd_header_length              -> min_seg_size_forward           (weight: 11.2131)
+   5. fwd_header_length_1            -> min_seg_size_forward           (weight: 11.2119)
+   6. subflow_fwd_packets            -> active_max                     (weight: 11.1314)
+   7. total_fwd_packets              -> active_max                     (weight: 11.1301)
+   8. subflow_fwd_packets            -> flow_duration                  (weight:  9.1195)
+   9. total_fwd_packets              -> flow_duration                  (weight:  9.1091)
+  10. subflow_fwd_packets            -> active_min                     (weight: -9.0829)
+  11. total_fwd_packets              -> active_min                     (weight: -9.0820)
+  12. act_data_pkt_fwd               -> active_max                     (weight: -8.5666)
+  13. subflow_fwd_packets            -> bwd_iat_total                  (weight: -7.4682)
+  14. total_fwd_packets              -> bwd_iat_total                  (weight: -7.4448)
+  15. subflow_fwd_packets            -> flow_iat_max                   (weight: -7.0899)
+  16. total_fwd_packets              -> flow_iat_max                   (weight: -7.0833)
+  17. subflow_fwd_packets            -> bwd_iat_max                    (weight:  6.7900)
+  18. total_fwd_packets              -> bwd_iat_max                    (weight:  6.7817)
+  19. act_data_pkt_fwd               -> active_min                     (weight:  6.7183)
+  20. act_data_pkt_fwd               -> bwd_iat_total                  (weight:  6.4136)
+  ... and 399 more edges
+
+======================================================================
+======================================================================
+STEP 6: SAVING RESULTS
+======================================================================
+✓ Saved: results/notears_adj.csv
+✓ Saved: results/notears_edges.csv
+⏱️  Time taken: 0.02 seconds
+
+STEP 6: SAVING RESULTS
+======================================================================
+✓ Saved: results/notears_adj.csv
+✓ Saved: results/notears_edges.csv
+⏱️  Time taken: 0.02 seconds
+
+======================================================================
+======================================================================
+✓ Saved: results/notears_adj.csv
+✓ Saved: results/notears_edges.csv
+⏱️  Time taken: 0.02 seconds
+
+======================================================================
+✓ Saved: results/notears_adj.csv
+✓ Saved: results/notears_edges.csv
+⏱️  Time taken: 0.02 seconds
+
+======================================================================
+⏱️  Time taken: 0.02 seconds
+
+======================================================================
+
+======================================================================
+======================================================================
+STEP 7: GENERATING VISUALIZATION
+STEP 7: GENERATING VISUALIZATION
+======================================================================
+✓ Saved: results/notears_graph.png
+⏱️  Time taken: 1.02 seconds
+
+
+======================================================================
+✅ NOTEARS CAUSAL DISCOVERY COMPLETED!
+======================================================================
+Variables analyzed: 68
+Edges discovered: 419
+Graph density: 0.092
+
+⏱️  TOTAL TIME: 537.89 minutes (32273.5 seconds)
+⏱️  Finished at: 23:27:43
+
+Time breakdown:
+  - NOTEARS optimization: 537.85 min (100.0%)
+  - Other steps: 0.04 min (0.0%)
+
+Output files in results/ folder:
+  1. notears_adj.csv - Binary adjacency matrix
+  2. notears_edges.csv - Edge list with weights
+  3. notears_graph.png - Visual representation
+======================================================================
+
+✓ Saved timing info to: results/notears_timing.json
