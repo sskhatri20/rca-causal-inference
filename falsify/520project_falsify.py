@@ -416,7 +416,7 @@ result_with_suggestions = falsify_graph(
 # Save any plots created by falsify_graph
 for i, fignum in enumerate(plt.get_fignums()):
     plt.figure(fignum)
-    plt.savefig(f'falsify_histogram_{i}.png', dpi=300, bbox_inches='tight')
+    plt.savefig(f'falsify_histogram_suggestion{i}.png', dpi=300, bbox_inches='tight')
     plt.close()
 print("✓ Saved falsification plots")
 
