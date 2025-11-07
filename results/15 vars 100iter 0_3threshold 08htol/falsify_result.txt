@@ -1,0 +1,94 @@
+RUNNING falsify_graph() - EXACT METHOD FROM DOWHY DOCS
+======================================================================
+
+This will:
+  1. Test Local Markov Conditions (LMCs)
+  2. Run permutation tests (baseline)
+  3. Calculate p-values for falsification
+
+⏱️  Started at: 18:34:43
+(This will take 5-10 minutes...)
+
+Test permutations of given graph: 100%|██████████| 100/100 [42:27<00:00, 25.48s/it]
+
+
+⏱️  Completed in 43.39 minutes
+
+======================================================================
+FALSIFICATION RESULTS
+======================================================================
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is informative because 0 / 100 of the permutations lie in the Markov                    |
+| equivalence class of the given DAG (p-value: 0.00).                                                   |
+| The given DAG violates 71/91 LMCs and is better than 45.0% of the permuted DAGs (p-value: 0.55).      |
+| Based on the provided significance level (0.05) and because the DAG is informative,                   |
+| we reject the DAG.                                                                                    |
++-------------------------------------------------------------------------------------------------------+
+
+✓ Graph is falsifiable: True
+✓ Graph is falsified: True
+
+======================================================================
+INTERPRETATION
+======================================================================
+❌ REJECTED: The graph is falsified by the data
+   The discovered causal structure contradicts statistical tests
+
+======================================================================
+VISUALIZING LMC VIOLATIONS (From DoWhy Docs)
+======================================================================
+
+Showing which nodes violate Local Markov Conditions:
+
+======================================================================
+GETTING EDGE SUGGESTIONS (From DoWhy Docs)
+======================================================================
+Re-running with suggestions enabled...
+(This will take another 5-10 minutes...)
+
+Test permutations of given graph: 100%|██████████| 100/100 [41:24<00:00, 24.85s/it]
+
+
+⏱️  Completed in 42.49 minutes
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is informative because 0 / 100 of the permutations lie in the Markov                    |
+| equivalence class of the given DAG (p-value: 0.00).                                                   |
+| The given DAG violates 71/91 LMCs and is better than 50.0% of the permuted DAGs (p-value: 0.50).      |
+| Based on the provided significance level (0.05) and because the DAG is informative,                   |
+| we reject the DAG.                                                                                    |
++-------------------------------------------------------------------------------------------------------+
+|                                              Suggestions                                              |
++-------------------------------------------------------------------------------------------------------+
+| Causal Minimality | - Remove edge bwd_iat_mean --> flow_iat_mean                                      |
+|                   | - Remove edge flow_iat_max --> flow_iat_mean                                      |
+|                   | - Remove edge bwd_iat_min --> flow_iat_mean                                       |
+|                   | - Remove edge fwd_iat_min --> flow_iat_mean                                       |
++-------------------------------------------------------------------------------------------------------+
+
+======================================================================
+VISUALIZING EDGE SUGGESTIONS
+======================================================================
+
+Showing suggested edges to remove:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

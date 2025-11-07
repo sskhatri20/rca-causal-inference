@@ -34,6 +34,13 @@ def save_current_figure(filename):
         plt.close()
         print(f"✓ Saved: {filename}")
 
+def save_plot(filename, description="plot"):
+    """Save current matplotlib figure and close it"""
+    if plt.get_fignums():
+        plt.savefig(filename, dpi=300, bbox_inches='tight')
+        plt.close()
+        print(f"✓ Saved {description}: {filename}")
+
 
 print("✓ Libraries imported (exact imports from DoWhy docs)")
 
@@ -55,9 +62,9 @@ data = data[graph_vars]
 data = data.fillna(data.mean())
 
 # Optional: Set to None to use all data, or a number to sample
-# MAX_SAMPLES = None  # Change this to use all data
-MAX_SAMPLES = 50000  # Or keep this for faster testing
-n_perm = 200  # Number of permutations for falsification tests
+MAX_SAMPLES = None  # Change this to use all data
+# MAX_SAMPLES = 50000  # Or keep this for faster testing
+n_perm = 15  # Number of permutations for falsification tests
 
 if MAX_SAMPLES and len(data) > MAX_SAMPLES:
     data = data.sample(n=MAX_SAMPLES, random_state=42)
@@ -207,8 +214,7 @@ if not is_dag and 'all_cycles' in locals() and all_cycles:
     plt.axis('off')
     plt.tight_layout()
     # Then replace all plt.show() with:
-    save_current_figure('your_filename1.png')
-
+    save_plot('output_cycles_visualization.png', 'cycles visualization')
     print(f"   Red edges are part of cycles")
 
 print("\n" + "="*70)
@@ -264,9 +270,7 @@ nx.draw(G, pos, with_labels=True, node_color='lightblue',
         width=1.5, connectionstyle='arc3,rad=0.1')
 plt.title("NOTEARS Graph (Cycles Removed)", fontsize=14, fontweight='bold')
 plt.tight_layout()
-# Then replace all plt.show() with:
-save_current_figure('your_filename2.png')
-
+save_plot('output_graph_cycles_removed.png', 'graph after cycle removal')
 print("\n✓ Ready for falsification")
 
 # # Visualize
@@ -382,6 +386,7 @@ print("="*70)
 
 print("\nShowing which nodes violate Local Markov Conditions:")
 plot_local_insights(G, result, method=FalsifyConst.VALIDATE_LMC)
+save_plot('output_lmc_violations.png', 'LMC violations')
 
 # ========== CELL 9: Get Edge Suggestions (FROM DOCS) ==========
 """
@@ -408,6 +413,13 @@ result_with_suggestions = falsify_graph(
     suggestions=True  # Enable suggestions (from docs)
 )
 
+# Save any plots created by falsify_graph
+for i, fignum in enumerate(plt.get_fignums()):
+    plt.figure(fignum)
+    plt.savefig(f'falsify_histogram_{i}.png', dpi=300, bbox_inches='tight')
+    plt.close()
+print("✓ Saved falsification plots")
+
 elapsed = time.time() - start_time
 print(f"\n⏱️  Completed in {elapsed/60:.2f} minutes")
 
@@ -421,6 +433,7 @@ print("="*70)
 
 print("\nShowing suggested edges to remove:")
 plot_local_insights(G, result_with_suggestions, method=FalsifyConst.VALIDATE_CM)
+save_plot('output_edge_suggestions.png', 'edge suggestions')
 
 # ========== CELL 11: Apply Suggestions (FROM DOCS) ==========
 """
@@ -442,6 +455,7 @@ print(f"✓ Edges removed: {G.number_of_edges() - G_refined.number_of_edges()}")
 # Visualize refined graph
 print("\nRefined graph after applying suggestions:")
 plot(G_refined)
+save_plot('output_edge_suggestions.png', 'edge suggestions')
 
 # ========== CELL 12: Save Results ==========
 print("\n" + "="*70)
