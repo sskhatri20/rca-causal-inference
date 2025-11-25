@@ -22,7 +22,7 @@ warnings.filterwarnings('ignore')
 MAX_SAMPLES = None      # None = use all data, or set to 5000, 20000, etc.
 
 # Permutations for falsification (fewer = faster, more = more accurate)
-n_perm = 20             # 20 for 68 vars, 50 for 40 vars, 100 for 15-20 vars
+n_perm = 30             # 20 for 68 vars, 50 for 40 vars, 100 for 15-20 vars
 
 # What to run
 RUN_BASIC_FALSIFICATION = False   # Set True to run basic test first
@@ -63,7 +63,7 @@ data = data.drop(columns=['label_text'], errors='ignore')
 data = data.select_dtypes(include=['number'])
 
 # Load adjacency matrix
-adj_matrix = pd.read_csv('falsify/notears_adj.csv', index_col=0)
+adj_matrix = pd.read_csv('results/notears_adj.csv', index_col=0)
 
 # Keep only variables in graph
 graph_vars = list(adj_matrix.columns)
