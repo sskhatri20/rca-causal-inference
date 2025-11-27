@@ -1,0 +1,10 @@
+{
+  "total_time_seconds": 26860.17720580101,
+  "total_time_minutes": 447.6696200966835,
+  "notears_time_seconds": 26855.74119925499,
+  "notears_time_minutes": 447.59568665424985,
+  "n_variables": 50,
+  "n_samples": 170366,
+  "n_edges": 311,
+  "finished_at": "2025-11-25 04:14:31"
+}
