@@ -1,0 +1,11 @@
+{
+  "total_time_seconds": 5794.185253143311,
+  "total_time_minutes": 96.56975421905517,
+  "ges_time_seconds": 5790.0580842494965,
+  "ges_time_minutes": 96.50096807082494,
+  "n_variables": 25,
+  "n_samples": 2491350,
+  "n_edges": 192,
+  "backend": "pgmpy",
+  "finished_at": "2025-11-07 17:40:04"
+}
