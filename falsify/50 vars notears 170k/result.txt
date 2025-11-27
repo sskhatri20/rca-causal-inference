@@ -1,0 +1,271 @@
+
+Starting Falsification...
+======================================================================
+CONFIGURATION
+======================================================================
+MAX_SAMPLES: ALL (~170k)
+n_permutations: 30
+RUN_BASIC_FALSIFICATION: False
+RUN_WITH_SUGGESTIONS: True
+======================================================================
+
+✓ Libraries imported
+
+======================================================================
+LOADING DATA AND NOTEARS GRAPH
+======================================================================
+✓ Using full dataset: 170,366 rows
+✓ Data shape: (170366, 50)
+✓ Graph: 50 nodes, 311 edges
+
+======================================================================
+DAG VERIFICATION
+======================================================================
+
+Is this graph a DAG? True
+✅ Graph is a valid DAG - no cycles found!
+✓ Saved graph after DAG verification: output_graph_dag_verified.png
+
+✓ Ready for falsification
+
+======================================================================
+PREPARING DATA FOR FALSIFICATION
+======================================================================
+Graph size: 50 variables
+⚠️  Large graph detected - applying standardization...
+✓ Data standardized and clipped
+=
+DEFINING INDEPENDENCE TEST
+======================================================================
+✓ Independence test defined (GCM with Gradient Boosting)
+
+⏱️  Skipping basic falsification (RUN_BASIC_FALSIFICATION=False)
+
+======================================================================
+RUNNING FALSIFICATION WITH EDGE SUGGESTIONS
+======================================================================
+
+This will:
+  1. Test Local Markov Conditions (LMCs)
+  2. Run permutation tests
+  3. Calculate p-values
+  4. Suggest which edges to remove
+
+⏱️  Started at: 04:14:36
+⏱️  Estimated time: ~15-30 minutes
+
+Test permutations of given graph: 100%|███████████████████████████████████████████████| 30/30 [23:56:22<00:00, 2872.75s/it] 
+
+⏱️  Completed in 1491.03 minutes (89461.5 seconds)
+✓ Saved falsification with suggestions: output_falsify_with_suggestions_0.png
+
+======================================================================
+FALSIFICATION RESULTS (WITH SUGGESTIONS)
+======================================================================
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is informative because 0 / 30 of the permutations lie in the Markov                     |
+| equivalence class of the given DAG (p-value: 0.00).                                                   |
+| The given DAG violates 1141/1470 LMCs and is better than 36.7% of the permuted DAGs (p-value: 0.63).  |
+| Based on the provided significance level (0.05) and because the DAG is informative,                   |
+| we reject the DAG.                                                                                    |
++-------------------------------------------------------------------------------------------------------+
+|                                              Suggestions                                              |
++-------------------------------------------------------------------------------------------------------+
+| Causal Minimality | - Remove edge total_length_of_bwd_packets --> flow_duration                       |
+|                   | - Remove edge total_backward_packets --> flow_duration                            |
+|                   | - Remove edge fwd_header_length --> flow_duration                                 |
+|                   | - Remove edge subflow_fwd_packets --> flow_duration                               |
+|                   | - Remove edge average_packet_size --> flow_duration                               |
+|                   | - Remove edge subflow_bwd_packets --> flow_duration                               |
+|                   | - Remove edge bwd_header_length --> flow_duration                                 |
+|                   | - Remove edge subflow_bwd_bytes --> flow_duration                                 |
+|                   | - Remove edge act_data_pkt_fwd --> flow_duration                                  |
+|                   | - Remove edge fwd_header_length_1 --> flow_duration                               |
+|                   | - Remove edge total_fwd_packets --> flow_duration                                 |
+|                   | - Remove edge total_backward_packets --> fwd_iat_total                            |
+|                   | - Remove edge fwd_header_length --> fwd_iat_total                                 |
+|                   | - Remove edge subflow_fwd_packets --> fwd_iat_total                               |
+|                   | - Remove edge subflow_bwd_packets --> fwd_iat_total                               |
+|                   | - Remove edge bwd_header_length --> fwd_iat_total                                 |
+|                   | - Remove edge act_data_pkt_fwd --> fwd_iat_total                                  |
+|                   | - Remove edge fwd_header_length_1 --> fwd_iat_total                               |
+|                   | - Remove edge total_fwd_packets --> fwd_iat_total                                 |
+|                   | - Remove edge total_backward_packets --> bwd_iat_total                            |
+|                   | - Remove edge subflow_fwd_packets --> bwd_iat_total                               |
+|                   | - Remove edge subflow_bwd_packets --> bwd_iat_total                               |
+|                   | - Remove edge total_fwd_packets --> bwd_iat_total                                 |
+|                   | - Remove edge total_backward_packets --> flow_iat_max                             |
+|                   | - Remove edge subflow_fwd_packets --> flow_iat_max                                |
+|                   | - Remove edge subflow_bwd_packets --> flow_iat_max                                |
+|                   | - Remove edge act_data_pkt_fwd --> flow_iat_max                                   |
+|                   | - Remove edge total_fwd_packets --> flow_iat_max                                  |
+|                   | - Remove edge subflow_fwd_packets --> fwd_iat_max                                 |
+|                   | - Remove edge fwd_header_length --> fwd_iat_max                                   |
+|                   | - Remove edge act_data_pkt_fwd --> fwd_iat_max                                    |
+|                   | - Remove edge fwd_header_length_1 --> fwd_iat_max                                 |
+|                   | - Remove edge total_fwd_packets --> fwd_iat_max                                   |
+|                   | - Remove edge subflow_fwd_packets --> idle_max                                    |
+|                   | - Remove edge fwd_header_length --> idle_max                                      |
+|                   | - Remove edge fwd_header_length_1 --> idle_max                                    |
+|                   | - Remove edge total_fwd_packets --> idle_max                                      |
+|                   | - Remove edge subflow_fwd_packets --> idle_mean                                   |
+|                   | - Remove edge total_fwd_packets --> idle_mean                                     |
+|                   | - Remove edge subflow_fwd_packets --> bwd_iat_max                                 |
+|                   | - Remove edge fwd_header_length --> bwd_iat_max                                   |
+|                   | - Remove edge fwd_header_length_1 --> bwd_iat_max                                 |
+|                   | - Remove edge fwd_iat_total --> bwd_iat_max                                       |
+|                   | - Remove edge total_fwd_packets --> bwd_iat_max                                   |
+|                   | - Remove edge subflow_fwd_packets --> fwd_iat_mean                                |
+|                   | - Remove edge total_fwd_packets --> fwd_iat_mean                                  |
+|                   | - Remove edge subflow_fwd_packets --> bwd_iat_mean                                |
+|                   | - Remove edge total_fwd_packets --> bwd_iat_mean                                  |
+|                   | - Remove edge subflow_bwd_packets --> total_length_of_bwd_packets                 |
+|                   | - Remove edge total_backward_packets --> total_length_of_bwd_packets              |
+|                   | - Remove edge fwd_header_length --> bwd_iat_std                                   |
+|                   | - Remove edge subflow_fwd_packets --> bwd_iat_std                                 |
+|                   | - Remove edge fwd_header_length_1 --> bwd_iat_std                                 |
+|                   | - Remove edge total_fwd_packets --> bwd_iat_std                                   |
+|                   | - Remove edge bwd_header_length --> flow_iat_min                                  |
+|                   | - Remove edge subflow_fwd_packets --> idle_std                                    |
+|                   | - Remove edge total_fwd_packets --> idle_std                                      |
+|                   | - Remove edge fwd_iat_total --> active_max                                        |
+|                   | - Remove edge idle_max --> active_max                                             |
+|                   | - Remove edge fwd_header_length_1 --> active_max                                  |
+|                   | - Remove edge idle_min --> active_max                                             |
+|                   | - Remove edge packet_length_mean --> active_max                                   |
+|                   | - Remove edge subflow_fwd_packets --> active_max                                  |
+|                   | - Remove edge fwd_header_length --> active_max                                    |
+|                   | - Remove edge bwd_iat_mean --> active_max                                         |
+|                   | - Remove edge subflow_bwd_bytes --> active_max                                    |
+|                   | - Remove edge bwd_iat_max --> active_max                                          |
+|                   | - Remove edge bwd_header_length --> active_max                                    |
+|                   | - Remove edge total_length_of_bwd_packets --> active_max                          |
+|                   | - Remove edge fwd_iat_min --> active_max                                          |
+|                   | - Remove edge total_fwd_packets --> active_max                                    |
+|                   | - Remove edge total_backward_packets --> active_mean                              |
+|                   | - Remove edge subflow_fwd_packets --> active_mean                                 |
+|                   | - Remove edge subflow_bwd_packets --> active_mean                                 |
+|                   | - Remove edge flow_iat_max --> active_mean                                        |
+|                   | - Remove edge bwd_header_length --> active_mean                                   |
+|                   | - Remove edge flow_iat_mean --> active_mean                                       |
+|                   | - Remove edge flow_iat_min --> active_mean                                        |
+|                   | - Remove edge idle_mean --> active_mean                                           |
+|                   | - Remove edge total_fwd_packets --> active_mean                                   |
+|                   | - Remove edge fwd_iat_max --> active_min                                          |
+|                   | - Remove edge fwd_header_length --> active_min                                    |
+|                   | - Remove edge subflow_fwd_packets --> active_min                                  |
+|                   | - Remove edge flow_iat_max --> active_min                                         |
+|                   | - Remove edge bwd_header_length --> active_min                                    |
+|                   | - Remove edge act_data_pkt_fwd --> active_min                                     |
+|                   | - Remove edge fwd_header_length_1 --> active_min                                  |
+|                   | - Remove edge fwd_iat_total --> active_min                                        |
+|                   | - Remove edge total_fwd_packets --> active_min                                    |
+|                   | - Remove edge flow_duration --> active_std                                        |
+|                   | - Remove edge subflow_fwd_packets --> active_std                                  |
+|                   | - Remove edge fwd_header_length --> active_std                                    |
+|                   | - Remove edge bwd_iat_total --> active_std                                        |
+|                   | - Remove edge act_data_pkt_fwd --> active_std                                     |
+|                   | - Remove edge fwd_header_length_1 --> active_std                                  |
+|                   | - Remove edge total_fwd_packets --> active_std                                    |
+|                   | - Remove edge fwd_header_length --> packet_length_variance                        |
+|                   | - Remove edge act_data_pkt_fwd --> packet_length_variance                         |
+|                   | - Remove edge fwd_header_length_1 --> packet_length_variance                      |
+|                   | - Remove edge total_backward_packets --> fwd_packets_s                            |
+|                   | - Remove edge fwd_header_length --> fwd_packets_s                                 |
+|                   | - Remove edge subflow_bwd_packets --> fwd_packets_s                               |
+|                   | - Remove edge subflow_bwd_bytes --> fwd_packets_s                                 |
+|                   | - Remove edge fwd_header_length_1 --> fwd_packets_s                               |
+|                   | - Remove edge total_backward_packets --> bwd_packets_s                            |
+|                   | - Remove edge subflow_fwd_packets --> bwd_packets_s                               |
+|                   | - Remove edge subflow_bwd_packets --> bwd_packets_s                               |
+|                   | - Remove edge act_data_pkt_fwd --> bwd_packets_s                                  |
+|                   | - Remove edge total_fwd_packets --> bwd_packets_s                                 |
+|                   | - Remove edge total_backward_packets --> destination_port                         |
+|                   | - Remove edge average_packet_size --> destination_port                            |
+|                   | - Remove edge subflow_bwd_packets --> destination_port                            |
+|                   | - Remove edge packet_length_std --> destination_port                              |
+|                   | - Remove edge subflow_bwd_bytes --> destination_port                              |
+|                   | - Remove edge bwd_header_length --> destination_port                              |
+|                   | - Remove edge act_data_pkt_fwd --> destination_port                               |
+|                   | - Remove edge packet_length_mean --> destination_port                             |
+|                   | - Remove edge total_length_of_bwd_packets --> init_win_bytes_forward              |
+|                   | - Remove edge total_backward_packets --> init_win_bytes_forward                   |
+|                   | - Remove edge subflow_fwd_packets --> init_win_bytes_forward                      |
+|                   | - Remove edge subflow_bwd_packets --> init_win_bytes_forward                      |
+|                   | - Remove edge subflow_bwd_bytes --> init_win_bytes_forward                        |
+|                   | - Remove edge total_fwd_packets --> init_win_bytes_forward                        |
+|                   | - Remove edge total_backward_packets --> init_win_bytes_backward                  |
+|                   | - Remove edge bwd_iat_min --> init_win_bytes_backward                             |
+|                   | - Remove edge fwd_header_length --> init_win_bytes_backward                       |
+|                   | - Remove edge subflow_fwd_packets --> init_win_bytes_backward                     |
+|                   | - Remove edge average_packet_size --> init_win_bytes_backward                     |
+|                   | - Remove edge subflow_bwd_packets --> init_win_bytes_backward                     |
+|                   | - Remove edge fwd_header_length_1 --> init_win_bytes_backward                     |
+|                   | - Remove edge total_fwd_packets --> init_win_bytes_backward                       |
+|                   | - Remove edge total_backward_packets --> total_length_of_fwd_packets              |
+|                   | - Remove edge subflow_bwd_packets --> total_length_of_fwd_packets                 |
+|                   | - Remove edge act_data_pkt_fwd --> total_length_of_fwd_packets                    |
+|                   | - Remove edge total_backward_packets --> subflow_fwd_bytes                        |
+|                   | - Remove edge subflow_bwd_packets --> subflow_fwd_bytes                           |
+|                   | - Remove edge bwd_header_length --> subflow_fwd_bytes                             |
+|                   | - Remove edge act_data_pkt_fwd --> subflow_fwd_bytes                              |
+|                   | - Remove edge total_backward_packets --> max_packet_length                        |
+|                   | - Remove edge subflow_fwd_packets --> max_packet_length                           |
+|                   | - Remove edge subflow_bwd_packets --> max_packet_length                           |
+|                   | - Remove edge act_data_pkt_fwd --> max_packet_length                              |
+|                   | - Remove edge total_fwd_packets --> max_packet_length                             |
+|                   | - Remove edge total_backward_packets --> bwd_packet_length_max                    |
+|                   | - Remove edge subflow_bwd_packets --> bwd_packet_length_max                       |
+|                   | - Remove edge bwd_header_length --> bwd_packet_length_max                         |
+|                   | - Remove edge fwd_header_length --> fwd_packet_length_max                         |
+|                   | - Remove edge act_data_pkt_fwd --> fwd_packet_length_max                          |
+|                   | - Remove edge fwd_header_length_1 --> fwd_packet_length_max                       |
+|                   | - Remove edge total_backward_packets --> bwd_packet_length_std                    |
+|                   | - Remove edge subflow_bwd_packets --> bwd_packet_length_std                       |
+|                   | - Remove edge act_data_pkt_fwd --> bwd_packet_length_std                          |
+|                   | - Remove edge act_data_pkt_fwd --> packet_length_std                              |
+|                   | - Remove edge subflow_fwd_packets --> packet_length_mean                          |
+|                   | - Remove edge fwd_iat_mean --> packet_length_mean                                 |
+|                   | - Remove edge total_fwd_packets --> packet_length_mean                            |
++-------------------------------------------------------------------------------------------------------+
+
+✓ Graph is falsifiable: True
+✓ Graph is falsified: True
+
+❌ REJECTED: The graph is falsified by the data
+
+======================================================================
+VISUALIZING LMC VIOLATIONS
+======================================================================
+✓ Saved LMC violations: output_lmc_violations.png
+
+======================================================================
+VISUALIZING EDGE SUGGESTIONS
+======================================================================
+✓ Saved edge suggestions: output_edge_suggestions.png
+
+======================================================================
+APPLYING EDGE SUGGESTIONS
+======================================================================
+✓ Original graph: 311 edges
+✓ Refined graph: 155 edges
+✓ Edges removed: 156
+✓ Saved refined graph: output_refined_graph.png
+✓ Saved: notears_refined_adj.csv
+
+======================================================================
+SAVING FINAL RESULTS
+======================================================================
+✓ Saved: dowhy_falsification_results.json
+
+======================================================================
+✅ FALSIFICATION COMPLETE!
+======================================================================
+
+Output files:
+  - dowhy_falsification_results.json (summary)
+  - output_*.png (visualizations)
+  - notears_refined_adj.csv (improved graph)
+======================================================================

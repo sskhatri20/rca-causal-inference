@@ -1,0 +1,11 @@
+-__- we had a lot more discussion, anyway, let me give you the full update. I will give update. 
+
+1. we ran notears and ges.pc took too much time. I will only write the notears part. 
+2. For notears, ran initially with 15, 20, 30 and 68 features. threshold 0.3, max iter 100. htol 1e08 or so. 
+3. for 30 and 68, gave warning that it couldn't converge but for 15 and 20, no such warning. 
+4. but initially all of them created graphs with cycles. 
+5. so ran 15, 20, 40 with 0.5 and 300. 15 and 20 converged, but 40, no. ran 68 with 0.5 and 1000. still didn't converge. but all of them gave dag. couldn't run anymore. 
+6. initially ran falsify with 15 nodes with 5000 data samples and 100 permutatiosn. it rejected. gave a better graph with suggestions. (removed some edges)
+7. so for better performance, ran the 40 node dag with 50000 samples and 20 perms for time limitation and resource limitation. still rejected. 
+
+I will now give you the files for 15 nodes in one text and files for 40 nodes in another text. do not start analyzing anyting before I tell you to. 

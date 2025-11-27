@@ -1,0 +1,123 @@
+Starting NOTEARS...
+Importing causalnex...
+✓ causalnex imported successfully
+                                                            d
+======================================================================
+STEP 1: LOADING DATA
+======================================================================
+✓ Loaded 170,366 rows, 71 columns
+⏱️  Time taken: 1.51 seconds                                               n
+   
+======================================================================
+STEP 2: FEATURE SELECTION
+======================================================================
+Selecting top 50 features by variance...
+✓ Selected features: ['flow_duration', 'fwd_iat_total', 'bwd_iat_total', 'flow_iat_max', 'fwd_iat_max', 'idle_max', 'idle_mean', 'bwd_iat_max', 'idle_min', 'fwd_iat_mean', 'bwd_iat_mean', 'fwd_iat_min', 'bwd_iat_min', 'flow_iat_std', 'flow_iat_mean', 'fwd_iat_std', 'subflow_bwd_bytes', 'total_length_of_bwd_packets', 'bwd_iat_std', 'flow_iat_min', 'idle_std', 'active_max', 'active_mean', 'active_min', 'active_std', 'packet_length_variance', 'fwd_packets_s', 'bwd_packets_s', 'bwd_header_length', 'fwd_header_length', 'fwd_header_length_1', 'destination_port', 'init_win_bytes_forward', 'init_win_bytes_backward', 'total_length_of_fwd_packets', 'subflow_fwd_bytes', 'total_backward_packets', 'subflow_bwd_packets', 'total_fwd_packets', 'subflow_fwd_packets', 'act_data_pkt_fwd', 'max_packet_length', 'bwd_packet_length_max', 'fwd_packet_length_max', 'avg_bwd_segment_size', 'bwd_packet_length_mean', 'bwd_packet_length_std', 'packet_length_std', 'average_packet_size', 'packet_length_mean']
+⏱️  Time taken: 0.26 seconds
+
+======================================================================
+STEP 3: DATA PREPROCESSING
+======================================================================
+  - Handling missing values...
+  - Standardizing data (z-score normalization)...
+✓ Data shape: (170366, 50)
+✓ Data range: [-0.68, 183.62]
+⏱️  Time taken: 0.52 seconds
+
+======================================================================
+STEP 4: RUNNING NOTEARS ALGORITHM
+======================================================================
+Parameters:
+  - Threshold: 0.5
+  - Max iterations: 1500
+  - Variables: 50
+  - Samples: 170,366
+
+⏱️  Estimated time: 4259.1-8518.3 minutes
+⏱️  Started at: 20:46:54
+
+🔄 Running NOTEARS optimization...
+   (This is the slowest step - please be patient)
+D:\UIC study\520\cs520-project\venv\lib\site-packages\causalnex\structure\notears.py:436: UserWarning: Failed to converge. Consider increasing max_iter.
+  warnings.warn("Failed to converge. Consider increasing max_iter.")
+
+✓ NOTEARS completed successfully!
+⏱️  Actual time taken: 447.60 minutes (26855.7 seconds)
+✓ Graph type: <class 'causalnex.structure.structuremodel.StructureModel'>
+✓ Number of nodes: 50
+✓ Number of edges: 311
+
+======================================================================
+DAG VERIFICATION
+======================================================================
+
+✓ Graph has 50 nodes
+✓ Graph has 311 edges
+✅ SUCCESS: Graph IS a valid DAG (no cycles)
+======================================================================
+
+======================================================================
+STEP 5: EXTRACTING EDGES
+======================================================================
+✓ Extracted 311 edges
+⏱️  Time taken: 0.00 seconds
+
+======================================================================
+DISCOVERED CAUSAL EDGES (Top 20 by weight)
+======================================================================
+   1. total_fwd_packets              -> active_max                     (weight: 10.6923)
+   2. subflow_fwd_packets            -> active_max                     (weight: 10.6916)
+   3. total_fwd_packets              -> active_min                     (weight: -8.7276)
+   4. subflow_fwd_packets            -> active_min                     (weight: -8.7271)
+   5. total_fwd_packets              -> flow_duration                  (weight:  8.7204)
+   6. subflow_fwd_packets            -> flow_duration                  (weight:  8.6921)
+   7. act_data_pkt_fwd               -> active_max                     (weight: -8.0559)
+   8. total_fwd_packets              -> bwd_iat_total                  (weight: -7.8868)
+   9. subflow_fwd_packets            -> bwd_iat_total                  (weight: -7.8698)
+  10. total_fwd_packets              -> bwd_iat_max                    (weight:  6.9051)
+  11. subflow_fwd_packets            -> bwd_iat_max                    (weight:  6.8992)
+  12. bwd_header_length              -> total_length_of_fwd_packets    (weight:  6.7531)
+  13. act_data_pkt_fwd               -> active_min                     (weight:  6.5150)
+  14. act_data_pkt_fwd               -> bwd_iat_total                  (weight:  6.5063)
+  15. total_fwd_packets              -> flow_iat_max                   (weight: -6.4950)
+  16. subflow_fwd_packets            -> flow_iat_max                   (weight: -6.4827)
+  17. flow_duration                  -> active_max                     (weight:  5.4568)
+  18. fwd_header_length              -> active_max                     (weight: -5.1832)
+  19. fwd_header_length_1            -> active_max                     (weight: -5.1811)
+  20. act_data_pkt_fwd               -> bwd_iat_max                    (weight: -5.1621)
+  ... and 291 more edges
+
+======================================================================
+STEP 6: SAVING RESULTS
+======================================================================
+✓ Saved: results/notears_adj.csv
+✓ Saved: results/notears_edges.csv
+⏱️  Time taken: 0.12 seconds
+
+======================================================================
+STEP 7: GENERATING VISUALIZATION
+======================================================================
+✓ Saved: results/notears_graph.png
+⏱️  Time taken: 1.95 seconds
+
+======================================================================
+✅ NOTEARS CAUSAL DISCOVERY COMPLETED!
+======================================================================
+Variables analyzed: 50
+Edges discovered: 311
+Graph density: 0.127
+
+⏱️  TOTAL TIME: 447.67 minutes (26860.2 seconds)
+⏱️  Finished at: 04:14:31
+
+Time breakdown:
+  - NOTEARS optimization: 447.60 min (100.0%)
+  - Other steps: 0.07 min (0.0%)
+
+Output files in results/ folder:
+  1. notears_adj.csv - Binary adjacency matrix
+  2. notears_edges.csv - Edge list with weights
+  3. notears_graph.png - Visual representation
+======================================================================
+
+✓ Saved timing info to: results/notears_timing.json
