@@ -52,10 +52,10 @@ data = data.select_dtypes(include=["number"])
 protect_cols = ["label", "ts_unix"]
 feature_cols = [c for c in data.columns if c not in protect_cols]
 
-MAX_VARS = 20
+MAX_VARS = 50
 threshold = 0.5
-iterations = 300
-h_tolr = 1e-8
+iterations = 1500
+h_tolr = 1e-10
 
 print(f"Selecting top {MAX_VARS} features by variance...")
 
