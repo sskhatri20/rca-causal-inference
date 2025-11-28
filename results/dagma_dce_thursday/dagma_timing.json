@@ -1,0 +1,12 @@
+{
+  "n_variables": 50,
+  "n_samples": 170366,
+  "n_edges": 55,
+  "w_threshold": 0.3,
+  "lambda1": 0.02,
+  "lambda2": 0.0,
+  "max_iter": 500,
+  "lr": 0.001,
+  "h_tol": 1e-08,
+  "elapsed_seconds": 7.2817769050598145
+}

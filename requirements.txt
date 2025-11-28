@@ -1,16 +1,18 @@
-pandas
-numpy
-scikit-learn
+pandas~=2.3.3
+numpy~=1.26.4
+scikit-learn~=1.7.2
 pyarrow
-pyyaml
-tqdm
-python-dateutil
-pgmpy
+pyyaml~=6.0.3
+tqdm~=4.67.1
+python-dateutil~=2.9.0.post0
+pgmpy~=1.0.0
 # cdtpyth
 causalnex
-networkx
-matplotlib
+networkx~=3.4.2
+matplotlib~=3.10.7
 torch==1.13.1
 torchvision==0.14.1
 torchaudio==0.13.1
 dowhy
+
+cdt~=0.6.0

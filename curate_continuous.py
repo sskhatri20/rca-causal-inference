@@ -2,6 +2,7 @@
 import os
 import re
 import json
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -80,11 +81,18 @@ def _build_surrogate_ts(chunk, cfg, running_index_start):
 # main
 # ------------------------------------------------------------
 def main():
-    cfg = yaml.safe_load(open("config.yaml"))
+    parser = argparse.ArgumentParser(description="Curate CICIDS2017 CSVs into a cleaned parquet")
+    parser.add_argument("--config", default="config.yaml", help="Path to config file")
+    args = parser.parse_args()
+
+    cfg = yaml.safe_load(open(args.config))
     raw_dir = Path(cfg["raw_csv_dir"])
     work_dir = Path(cfg["work_dir"])
     out_dir = Path(cfg["out_dir"])
     ensure_dirs(work_dir, out_dir)
+
+    # Optional: restrict to specific CSVs (filenames or full paths)
+    include_files = set(cfg.get("files_include", []) or [])
 
     drop_cols = set([c.lower() for c in cfg.get("drop_cols", [])])
     label_col = cfg.get("label_col", "Label")
@@ -98,8 +106,13 @@ def main():
     class_caps = subset_cfg.get("class_caps", {}) or {}
 
     csvs = sorted(raw_dir.glob("*.csv"))
+    if include_files:
+        csvs = [
+            p for p in csvs
+            if p.name in include_files or str(p) in include_files
+        ]
     if not csvs:
-        raise FileNotFoundError(f"No CSV files found in {raw_dir}")
+        raise FileNotFoundError(f"No CSV files found in {raw_dir} (include filter={include_files or 'None'})")
 
     frames = []
     taken_counts = {}  # for per-class caps
