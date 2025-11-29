@@ -53,31 +53,54 @@ class CICIDSConstraints:
         
         # 1. TIME: Duration is fundamental - time flows forward
         for name in self.feature_names:
-            if 'duration' in name.lower() and 'iat' not in name.lower():
+            name_lower = name.lower().strip()
+            # Duration is parent (but NOT rates like flow_bytes_s)
+            if 'duration' in name_lower and not name_lower.endswith('_s'):
                 parent_only.append(name)
         
         # 2. RAW PACKET COUNTS: Fundamental observations
         for name in self.feature_names:
-            if ('total' in name.lower() and 
-                ('fwd packet' in name.lower() or 'backward packet' in name.lower() or
-                 'bwd packet' in name.lower())):
-                # But not "Total Length" - that's derived
-                if 'length' not in name.lower():
-                    parent_only.append(name)
+            name_lower = name.lower().strip()
+            # Total packet counts (not rates, not lengths)
+            if ('total_fwd_packets' in name_lower or 
+                'total_backward_packets' in name_lower):
+                parent_only.append(name)
         
-        # 3. HEADER LENGTHS: Raw protocol data
+        # 3. HEADER LENGTHS: Raw protocol data (but not _1 suffix which might be derived)
         for name in self.feature_names:
-            if 'header length' in name.lower() or 'header_length' in name.lower():
+            name_lower = name.lower().strip()
+            if ('header_length' in name_lower and 
+                not name_lower.endswith('_1')):  # fwd_header_length, bwd_header_length
                 parent_only.append(name)
         
         # 4. TCP FLAGS: Set at packet creation
         for name in self.feature_names:
-            flag_types = ['fin flag count', 'syn flag count', 'rst flag count', 
-                         'psh flag count', 'ack flag count', 'urg flag count']
-            if any(flag in name.lower() for flag in flag_types):
+            name_lower = name.lower().strip()
+            flag_types = ['fin_flag_count', 'syn_flag_count', 'rst_flag_count', 
+                        'psh_flag_count', 'ack_flag_count', 'urg_flag_count',
+                        'ece_flag_count']
+            if any(flag in name_lower for flag in flag_types):
                 parent_only.append(name)
         
-        return parent_only
+        # 5. PORT: Network addressing (fundamental)
+        for name in self.feature_names:
+            if 'port' in name.lower():
+                parent_only.append(name)
+        
+        # 6. RAW TOTALS: Total length, total IAT
+        for name in self.feature_names:
+            name_lower = name.lower().strip()
+            if ('total_length' in name_lower or 
+                'fwd_iat_total' in name_lower or 
+                'bwd_iat_total' in name_lower):
+                parent_only.append(name)
+        
+        # 7. TIMESTAMP: Time is always fundamental
+        for name in self.feature_names:
+            if 'ts_unix' in name.lower() or 'timestamp' in name.lower():
+                parent_only.append(name)
+        
+        return list(set(parent_only))  # Remove duplicates
     
     def _identify_child_only(self) -> List[str]:
         """
@@ -87,26 +110,44 @@ class CICIDSConstraints:
         """
         child_only = []
         
-        # 1. RATES: Always derived (value / duration)
+        # 1. RATES: Always derived (value / duration or value / time)
         for name in self.feature_names:
-            if '/s' in name.lower() or 'per_second' in name.lower():
+            name_lower = name.lower().strip()
+            # Features ending in _s are rates (flow_bytes_s, flow_packets_s, etc.)
+            # But NOT if they're in the parent list (like duration_s)
+            if name_lower.endswith('_s') and 'duration' not in name_lower:
                 child_only.append(name)
         
         # 2. STATISTICS: Mean, Std, Max, Min, Variance
         for name in self.feature_names:
-            stat_keywords = ['mean', 'std', 'max', 'min', 'variance', 'avg']
-            if any(kw in name.lower() for kw in stat_keywords):
-                # Exception: IAT statistics might be parent-like
-                # But for safety, we'll only mark packet length stats as child-only
-                if 'packet length' in name.lower() or 'segment size' in name.lower():
-                    child_only.append(name)
+            name_lower = name.lower().strip()
+            stat_keywords = ['_mean', '_std', '_max', '_min', '_variance']
+            
+            # Packet length statistics (clearly derived from counts)
+            if 'packet_length' in name_lower and any(kw in name_lower for kw in stat_keywords):
+                child_only.append(name)
+            
+            # IAT statistics (mean, std, max, min - but not total)
+            if 'iat' in name_lower and any(kw in name_lower for kw in stat_keywords):
+                child_only.append(name)
+            
+            # Active/Idle statistics (all derived)
+            if ('active_' in name_lower or 'idle_' in name_lower) and any(kw in name_lower for kw in stat_keywords):
+                child_only.append(name)
         
         # 3. RATIOS: Always derived
         for name in self.feature_names:
-            if 'ratio' in name.lower() or 'down/up' in name.lower():
+            name_lower = name.lower().strip()
+            if 'ratio' in name_lower or 'down_up' in name_lower:
                 child_only.append(name)
         
-        return child_only
+        # 4. AVERAGES: Average packet size, segment sizes
+        for name in self.feature_names:
+            name_lower = name.lower().strip()
+            if name_lower.startswith('avg_') or name_lower.startswith('average_'):
+                child_only.append(name)
+        
+        return list(set(child_only))  # Remove duplicates
     
     def _build_forbidden_edges(self) -> Tuple[Tuple[int, int], ...]:
         """
@@ -131,48 +172,118 @@ class CICIDSConstraints:
                 forbidden.append((child_idx, parent_idx))
         
         # RULE 2: Rate features cannot cause their constituent parts
-        for name in self.feature_names:
-            if '/s' in name.lower():
-                rate_idx = self.name_to_idx[name]
-                
-                # Rate cannot cause duration
-                duration_names = [n for n in self.feature_names if 'duration' in n.lower()]
-                for dur_name in duration_names:
-                    if dur_name in self.name_to_idx:
-                        dur_idx = self.name_to_idx[dur_name]
-                        forbidden.append((rate_idx, dur_idx))
-                
-                # Flow Bytes/s cannot cause Total Flow Bytes
-                if 'byte' in name.lower():
-                    for byte_name in self.feature_names:
-                        if 'total' in byte_name.lower() and 'byte' in byte_name.lower():
-                            if byte_name in self.name_to_idx:
-                                byte_idx = self.name_to_idx[byte_name]
-                                forbidden.append((rate_idx, byte_idx))
-                
-                # Flow Packets/s cannot cause Total Packets
-                if 'packet' in name.lower():
-                    for pkt_name in self.feature_names:
-                        if 'total' in pkt_name.lower() and 'packet' in pkt_name.lower():
-                            if pkt_name in self.name_to_idx:
-                                pkt_idx = self.name_to_idx[pkt_name]
-                                forbidden.append((rate_idx, pkt_idx))
+        rate_features = [n for n in self.feature_names if n.lower().endswith('_s')]
         
-        # RULE 3: Statistics cannot cause raw counts
+        for rate_name in rate_features:
+            if rate_name not in self.name_to_idx:
+                continue
+            rate_idx = self.name_to_idx[rate_name]
+            
+            # Rate cannot cause duration
+            if 'flow_duration' in self.name_to_idx:
+                dur_idx = self.name_to_idx['flow_duration']
+                forbidden.append((rate_idx, dur_idx))
+            
+            # flow_bytes_s cannot cause total lengths
+            if 'bytes' in rate_name.lower():
+                for total_name in ['total_length_of_fwd_packets', 'total_length_of_bwd_packets']:
+                    if total_name in self.name_to_idx:
+                        total_idx = self.name_to_idx[total_name]
+                        forbidden.append((rate_idx, total_idx))
+            
+            # flow_packets_s, fwd_packets_s, bwd_packets_s cannot cause packet counts
+            if 'packets' in rate_name.lower():
+                for count_name in ['total_fwd_packets', 'total_backward_packets']:
+                    if count_name in self.name_to_idx:
+                        count_idx = self.name_to_idx[count_name]
+                        forbidden.append((rate_idx, count_idx))
+        
+        # RULE 3: Statistics cannot cause raw counts/totals
+        stat_keywords = ['_mean', '_std', '_max', '_min', '_variance']
+        
         for name in self.feature_names:
-            if any(kw in name.lower() for kw in ['mean', 'std', 'max', 'min']):
-                if name not in self.name_to_idx:
-                    continue
-                stat_idx = self.name_to_idx[name]
+            if not any(kw in name.lower() for kw in stat_keywords):
+                continue
+            if name not in self.name_to_idx:
+                continue
+            stat_idx = self.name_to_idx[name]
+            
+            # Packet length statistics cannot cause packet counts
+            if 'packet_length' in name.lower():
+                for count_name in ['total_fwd_packets', 'total_backward_packets']:
+                    if count_name in self.name_to_idx:
+                        count_idx = self.name_to_idx[count_name]
+                        forbidden.append((stat_idx, count_idx))
                 
-                # Check if this is a packet length statistic
-                if 'packet length' in name.lower():
-                    # Cannot cause Total Packets
-                    for pkt_name in self.feature_names:
-                        if 'total' in pkt_name.lower() and 'packet' in pkt_name.lower():
-                            if pkt_name in self.name_to_idx:
-                                pkt_idx = self.name_to_idx[pkt_name]
-                                forbidden.append((stat_idx, pkt_idx))
+                # Also cannot cause total lengths
+                for total_name in ['total_length_of_fwd_packets', 'total_length_of_bwd_packets']:
+                    if total_name in self.name_to_idx:
+                        total_idx = self.name_to_idx[total_name]
+                        forbidden.append((stat_idx, total_idx))
+            
+            # IAT statistics cannot cause IAT totals
+            if 'iat' in name.lower():
+                if 'fwd' in name.lower() and 'fwd_iat_total' in self.name_to_idx:
+                    forbidden.append((stat_idx, self.name_to_idx['fwd_iat_total']))
+                if 'bwd' in name.lower() and 'bwd_iat_total' in self.name_to_idx:
+                    forbidden.append((stat_idx, self.name_to_idx['bwd_iat_total']))
+        
+        # RULE 4: Ratios cannot cause their components
+        if 'down_up_ratio' in self.name_to_idx:
+            ratio_idx = self.name_to_idx['down_up_ratio']
+            # Ratio cannot cause packet counts or lengths
+            for base_name in ['total_fwd_packets', 'total_backward_packets',
+                            'total_length_of_fwd_packets', 'total_length_of_bwd_packets']:
+                if base_name in self.name_to_idx:
+                    forbidden.append((ratio_idx, self.name_to_idx[base_name]))
+        
+        # RULE 5: Averages cannot cause totals or counts
+        avg_features = [n for n in self.feature_names if 'avg_' in n.lower() or 'average_' in n.lower()]
+        
+        for avg_name in avg_features:
+            if avg_name not in self.name_to_idx:
+                continue
+            avg_idx = self.name_to_idx[avg_name]
+            
+            # Average packet size cannot cause packet counts
+            if 'packet' in avg_name.lower():
+                for count_name in ['total_fwd_packets', 'total_backward_packets']:
+                    if count_name in self.name_to_idx:
+                        forbidden.append((avg_idx, self.name_to_idx[count_name]))
+            
+            # Average segment size cannot cause totals
+            if 'segment' in avg_name.lower():
+                for total_name in ['total_length_of_fwd_packets', 'total_length_of_bwd_packets']:
+                    if total_name in self.name_to_idx:
+                        forbidden.append((avg_idx, self.name_to_idx[total_name]))
+        
+        # RULE 6: Derived window/subflow features cannot cause base counts
+        derived_features = ['init_win_bytes_forward', 'init_win_bytes_backward',
+                        'subflow_fwd_packets', 'subflow_fwd_bytes',
+                        'subflow_bwd_packets', 'subflow_bwd_bytes']
+        
+        for derived_name in derived_features:
+            if derived_name not in self.name_to_idx:
+                continue
+            derived_idx = self.name_to_idx[derived_name]
+            
+            # Cannot cause base packet counts
+            for base_name in ['total_fwd_packets', 'total_backward_packets']:
+                if base_name in self.name_to_idx:
+                    forbidden.append((derived_idx, self.name_to_idx[base_name]))
+        
+        # RULE 7: Active/Idle statistics cannot cause duration
+        active_idle_features = [n for n in self.feature_names 
+                            if 'active_' in n.lower() or 'idle_' in n.lower()]
+        
+        for ai_name in active_idle_features:
+            if ai_name not in self.name_to_idx:
+                continue
+            ai_idx = self.name_to_idx[ai_name]
+            
+            # Cannot cause flow duration
+            if 'flow_duration' in self.name_to_idx:
+                forbidden.append((ai_idx, self.name_to_idx['flow_duration']))
         
         # Remove duplicates
         forbidden = list(set(forbidden))
@@ -189,9 +300,8 @@ class CICIDSConstraints:
         required = []
         
         # RULE 1: Duration → Rate features
-        duration_names = [n for n in self.feature_names if 'duration' in n.lower() 
-                         and 'iat' not in n.lower()]
-        rate_names = [n for n in self.feature_names if '/s' in n.lower()]
+        duration_names = [n for n in self.feature_names if 'duration' in n.lower() and not n.lower().endswith('_s')]
+        rate_names = [n for n in self.feature_names if n.lower().endswith('_s')]
         
         for dur_name in duration_names:
             if dur_name not in self.name_to_idx:
@@ -204,68 +314,59 @@ class CICIDSConstraints:
                 rate_idx = self.name_to_idx[rate_name]
                 required.append((dur_idx, rate_idx))
         
-        # RULE 2: Total Bytes → Flow Bytes/s
-        for name in self.feature_names:
-            if 'total' in name.lower() and 'byte' in name.lower() and 'length' not in name.lower():
-                if name not in self.name_to_idx:
-                    continue
-                total_idx = self.name_to_idx[name]
-                
-                for rate_name in rate_names:
-                    if 'byte' in rate_name.lower():
-                        if rate_name in self.name_to_idx:
-                            rate_idx = self.name_to_idx[rate_name]
-                            required.append((total_idx, rate_idx))
+        # RULE 2: Total bytes → Flow Bytes/s
+        if 'total_length_of_fwd_packets' in self.name_to_idx and 'flow_bytes_s' in self.name_to_idx:
+            required.append((self.name_to_idx['total_length_of_fwd_packets'], 
+                            self.name_to_idx['flow_bytes_s']))
+        
+        if 'total_length_of_bwd_packets' in self.name_to_idx and 'flow_bytes_s' in self.name_to_idx:
+            required.append((self.name_to_idx['total_length_of_bwd_packets'], 
+                            self.name_to_idx['flow_bytes_s']))
         
         # RULE 3: Total Packets → Packet statistics
-        total_packet_names = [n for n in self.feature_names 
-                             if 'total' in n.lower() and 'packet' in n.lower()]
-        
-        for total_name in total_packet_names:
-            if total_name not in self.name_to_idx:
-                continue
-            total_idx = self.name_to_idx[total_name]
+        if 'total_fwd_packets' in self.name_to_idx:
+            total_fwd_idx = self.name_to_idx['total_fwd_packets']
             
-            # Find matching packet length statistics
-            if 'fwd' in total_name.lower():
-                stat_names = [n for n in self.feature_names 
-                            if 'fwd' in n.lower() and 'packet length' in n.lower() 
-                            and any(kw in n.lower() for kw in ['mean', 'std'])]
-            elif 'bwd' in total_name.lower() or 'backward' in total_name.lower():
-                stat_names = [n for n in self.feature_names 
-                            if 'bwd' in n.lower() and 'packet length' in n.lower() 
-                            and any(kw in n.lower() for kw in ['mean', 'std'])]
-            else:
-                stat_names = []
-            
-            for stat_name in stat_names:
+            # Forward packet statistics
+            fwd_stats = ['fwd_packet_length_mean', 'fwd_packet_length_std', 
+                        'fwd_packet_length_max', 'fwd_packet_length_min']
+            for stat_name in fwd_stats:
                 if stat_name in self.name_to_idx:
-                    stat_idx = self.name_to_idx[stat_name]
-                    required.append((total_idx, stat_idx))
+                    required.append((total_fwd_idx, self.name_to_idx[stat_name]))
+        
+        if 'total_backward_packets' in self.name_to_idx:
+            total_bwd_idx = self.name_to_idx['total_backward_packets']
+            
+            # Backward packet statistics
+            bwd_stats = ['bwd_packet_length_mean', 'bwd_packet_length_std',
+                        'bwd_packet_length_max', 'bwd_packet_length_min']
+            for stat_name in bwd_stats:
+                if stat_name in self.name_to_idx:
+                    required.append((total_bwd_idx, self.name_to_idx[stat_name]))
         
         # RULE 4: Total Length → Packet Length Mean
-        for name in self.feature_names:
-            if 'total length' in name.lower():
-                if name not in self.name_to_idx:
-                    continue
-                length_idx = self.name_to_idx[name]
-                
-                # Find corresponding mean
-                if 'fwd' in name.lower():
-                    mean_names = [n for n in self.feature_names 
-                                if 'fwd' in n.lower() and 'mean' in n.lower() 
-                                and 'packet' in n.lower()]
-                elif 'bwd' in name.lower():
-                    mean_names = [n for n in self.feature_names 
-                                if 'bwd' in n.lower() and 'mean' in n.lower() 
-                                and 'packet' in n.lower()]
-                else:
-                    mean_names = []
-                
-                for mean_name in mean_names:
-                    if mean_name in self.name_to_idx:
-                        mean_idx = self.name_to_idx[mean_name]
-                        required.append((length_idx, mean_idx))
+        if 'total_length_of_fwd_packets' in self.name_to_idx and 'fwd_packet_length_mean' in self.name_to_idx:
+            required.append((self.name_to_idx['total_length_of_fwd_packets'],
+                            self.name_to_idx['fwd_packet_length_mean']))
+        
+        if 'total_length_of_bwd_packets' in self.name_to_idx and 'bwd_packet_length_mean' in self.name_to_idx:
+            required.append((self.name_to_idx['total_length_of_bwd_packets'],
+                            self.name_to_idx['bwd_packet_length_mean']))
+        
+        # RULE 5: IAT Total → IAT statistics
+        if 'fwd_iat_total' in self.name_to_idx:
+            fwd_iat_total_idx = self.name_to_idx['fwd_iat_total']
+            fwd_iat_stats = ['fwd_iat_mean', 'fwd_iat_std', 'fwd_iat_max', 'fwd_iat_min']
+            for stat_name in fwd_iat_stats:
+                if stat_name in self.name_to_idx:
+                    required.append((fwd_iat_total_idx, self.name_to_idx[stat_name]))
+        
+        if 'bwd_iat_total' in self.name_to_idx:
+            bwd_iat_total_idx = self.name_to_idx['bwd_iat_total']
+            bwd_iat_stats = ['bwd_iat_mean', 'bwd_iat_std', 'bwd_iat_max', 'bwd_iat_min']
+            for stat_name in bwd_iat_stats:
+                if stat_name in self.name_to_idx:
+                    required.append((bwd_iat_total_idx, self.name_to_idx[stat_name]))
         
         # Remove duplicates
         required = list(set(required))
@@ -317,7 +418,12 @@ class CICIDSConstraints:
         include_edges : tuple of tuples
             Required edges as (parent_idx, child_idx)
         """
-        return self.exclude_edges, self.include_edges
+        
+        # Convert empty tuples to None (DAGMA expects None, not empty tuple)
+        exclude_edges = self.exclude_edges if len(self.exclude_edges) > 0 else None
+        include_edges = self.include_edges if len(self.include_edges) > 0 else None
+
+        return exclude_edges, include_edges
     
     def verify_constraints(self, W_est: np.ndarray) -> Dict:
         """

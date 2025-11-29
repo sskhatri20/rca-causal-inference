@@ -1,0 +1,107 @@
+✓ Libraries imported (exact imports from DoWhy docs)
+
+======================================================================
+LOADING DATA AND NOTEARS GRAPH
+======================================================================
+✓ Using full dataset: 170,366 rows
+✓ Data shape: (170366, 20)
+✓ Graph: 20 nodes, 64 edges
+
+======================================================================
+DAG VERIFICATION - DETAILED ANALYSIS
+======================================================================
+
+1. Is this graph a DAG? True
+   ✅ Graph is a valid DAG - no cycles found!
+   You can proceed with DoWhy falsification.
+
+======================================================================
+VERIFICATION COMPLETE
+======================================================================
+
+✅ Your graph IS a valid DAG!
+   You can proceed with DoWhy falsification.
+
+Visualizing graph with matplotlib...
+✓ Saved: your_filename2.png
+
+✓ Ready for falsification
+
+======================================================================
+DEFINING INDEPENDENCE TEST (From DoWhy Docs)
+======================================================================
+✓ Independence test defined (GCM with Gradient Boosting)
+  (Exact code from Sachs example in DoWhy docs)
+======================================================================
+RUNNING falsify_graph() - EXACT METHOD FROM DOWHY DOCS
+======================================================================
+
+This will:
+  1. Test Local Markov Conditions (LMCs)
+  2. Run permutation tests (baseline)
+  3. Calculate p-values for falsification
+
+⏱️  Started at: 11:29:21
+(This will take 5-10 minutes...)
+
+Test permutations of given graph:  96%|████████████████████████████████████████████████████████████████████████████████████████▎   | 48/50 [11:05:51<27:44, 832.33s/it] 
+joblib.externals.loky.process_executor._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\externals\loky\process_executor.py", line 490, in _process_worker
+    r = call_item()
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\externals\loky\process_executor.py", line 291, in __call__    
+    return self.fn(*self.args, **self.kwargs)
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 607, in <listcomp>
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\dowhy\gcm\falsify.py", line 868, in _compute_p_value
+    p_value = conditional_independence_test(data[X].values, data[Y].values, data[Z].values)
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\falsify\520project_falsify.py", line 290, in gcm
+    return generalised_cov_based(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\dowhy\gcm\independence_test\generalised_cov_measure.py", line 62, in generalised_cov_based
+    model_y.fit(Z, Y)
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\dowhy\gcm\ml\regression.py", line 41, in fit
+    self._sklearn_mdl.fit(X=X, y=Y.squeeze())
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\sklearn\base.py", line 1389, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\sklearn\ensemble\_gb.py", line 787, in fit
+    n_stages = self._fit_stages(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\sklearn\ensemble\_gb.py", line 883, in _fit_stages
+    raw_predictions = self._fit_stage(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\sklearn\ensemble\_gb.py", line 495, in _fit_stage
+    _update_terminal_regions(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\sklearn\ensemble\_gb.py", line 261, in _update_terminal_regions      
+    raw_prediction[:, k] += learning_rate * tree.value[:, 0, 0].take(
+numpy.core._exceptions._ArrayMemoryError: Unable to allocate 1.30 MiB for an array with shape (170366,) and data type float64
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\falsify\520project_falsify.py", line 331, in <module>
+    result = falsify_graph(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\dowhy\gcm\falsify.py", line 631, in falsify_graph
+    summary_perm = _permutation_based(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\dowhy\gcm\falsify.py", line 915, in _permutation_based
+    res = run_validations(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\dowhy\gcm\falsify.py", line 420, in run_validations
+    m_summary = m(causal_graph=causal_graph)
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\dowhy\gcm\falsify.py", line 152, in validate_lmc
+    p_values = Parallel(n_jobs=n_jobs)(
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 2072, in __call__
+    return output if self.return_generator else list(output)
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 1784, in _retrieve
+    self._raise_error_fast()
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 758, in get_result
+    return self._return_or_raise()
+  File "E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\parallel.py", line 773, in _return_or_raise
+    raise self._result
+numpy.core._exceptions.MemoryError: Unable to allocate 1.30 MiB for an array with shape (170366,) and data type float64
+E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\joblib\externals\loky\backend\resource_tracker.py:359: UserWarning: resource_tracker: There appear to be 10 leaked file objects to clean up at shutdown
+  warnings.warn(

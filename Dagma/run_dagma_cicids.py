@@ -10,7 +10,7 @@ This script:
 5. Validates results
 6. Saves output for falsification testing
 
-Author: Your Name
+Author: Prantik Paul
 Date: 2024
 """
 
@@ -42,7 +42,7 @@ MAX_VARS = 68  # Number of variables to use (15, 20, 40, or 68)
 
 # DAGMA hyperparameters
 LAMBDA1 = 0.02      # L1 regularization (sparsity) - higher = sparser
-LAMBDA2 = 0.01       # L2 regularization (stability) - can try 0.01 for 68 vars
+# LAMBDA2 = 0.01       # L2 regularization (stability) - can try 0.01 for 68 vars
 T = 5               # Number of optimization iterations (increase if not DAG)
 MU_INIT = 1.0       # Initial mu for augmented Lagrangian
 W_THRESHOLD = 0.3   # Post-threshold for edge weights
@@ -250,11 +250,16 @@ def run_dagma_with_constraints(X, feature_names, exclude_edges, include_edges):
     print(f"{'='*80}")
     
     print(f"\nData shape: {X.shape}")
-    print(f"Constraints: {len(exclude_edges)} forbidden, {len(include_edges)} required")
+
+    # Print constraints info
+    num_exclude = len(exclude_edges) if exclude_edges is not None else 0
+    num_include = len(include_edges) if include_edges is not None else 0
+    print(f"Constraints: {num_exclude} forbidden, {num_include} required")
+    # print(f"Constraints: {len(exclude_edges)} forbidden, {len(include_edges)} required")
     
     print(f"\nHyperparameters:")
     print(f"  lambda1 (L1 reg): {LAMBDA1}")
-    print(f"  lambda2 (L2 reg): {LAMBDA2}")
+    # print(f"  lambda2 (L2 reg): {LAMBDA2}")
     print(f"  T (iterations): {T}")
     print(f"  mu_init: {MU_INIT}")
     print(f"  w_threshold: {W_THRESHOLD}")
@@ -271,7 +276,7 @@ def run_dagma_with_constraints(X, feature_names, exclude_edges, include_edges):
         W_est = model.fit(
             X,
             lambda1=LAMBDA1,
-            lambda2=LAMBDA2,
+            # lambda2=LAMBDA2,,
             T=T,
             mu_init=MU_INIT,
             mu_factor=0.1,
@@ -333,6 +338,11 @@ def visualize_graph(W_est, feature_names, output_dir):
     print(f"\n{'='*80}")
     print("VISUALIZING GRAPH")
     print(f"{'='*80}")
+
+    # Ensure output directory exists
+    from pathlib import Path
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
     
     # Create directed graph
     G = nx.DiGraph()
@@ -362,6 +372,17 @@ def visualize_graph(W_est, feature_names, output_dir):
     
     # Draw edges with varying thickness
     edges = G.edges()
+    if len(edges) == 0:
+        print("⚠️  No edges to visualize (empty graph)")
+        # Still save the plot with just nodes
+        plt.title(f"DAGMA Causal Graph ({len(feature_names)} variables, 0 edges - EMPTY)")
+        plt.axis('off')
+        plt.tight_layout()
+        output_path = Path(output_dir) / f"dagma_graph_{len(feature_names)}vars.png"
+        plt.savefig(output_path, dpi=150, bbox_inches='tight')
+        print(f"✓ Saved empty graph visualization to {output_path}")
+        plt.close()
+        return
     weights = [abs(G[u][v]['weight']) for u, v in edges]
     max_weight = max(weights) if weights else 1.0
     widths = [3 * w / max_weight for w in weights]
@@ -454,32 +475,30 @@ def save_results(W_est, feature_names, scaler, output_dir):
     
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-
-    # Prepare cleaned version for falsification
-    W_falsify = prepare_for_falsification(W_est, feature_names)
     
-    # Save cleaned version
+    # Prepare and save falsification-ready version
+    W_falsify = prepare_for_falsification(W_est, feature_names)
     np.save(output_dir / f"W_est_{len(feature_names)}vars_falsify.npy", W_falsify)
     print(f"✓ Saved falsification-ready matrix")
     
-    # Save adjacency matrix
+    # Save original adjacency matrix
     np.save(output_dir / f"W_est_{len(feature_names)}vars.npy", W_est)
     print(f"✓ Saved adjacency matrix")
     
     # Save feature names
-    with open(output_dir / f"feature_names_{len(feature_names)}vars.txt", 'w') as f:
+    with open(output_dir / f"feature_names_{len(feature_names)}vars.txt", 'w', encoding='utf-8') as f:
         for name in feature_names:
             f.write(f"{name}\n")
     print(f"✓ Saved feature names")
     
-    # Save edge list (for easy inspection)
-    with open(output_dir / f"edge_list_{len(feature_names)}vars.txt", 'w') as f:
-        f.write("Parent → Child | Weight\n")
+    # Save edge list (for easy inspection) - USE UTF-8 ENCODING
+    with open(output_dir / f"edge_list_{len(feature_names)}vars.txt", 'w', encoding='utf-8') as f:
+        f.write("Parent -> Child | Weight\n")
         f.write("="*60 + "\n")
         for i in range(len(feature_names)):
             for j in range(len(feature_names)):
                 if abs(W_est[i, j]) > 1e-6:
-                    f.write(f"{feature_names[i]:40s} → {feature_names[j]:40s} | {W_est[i,j]:8.4f}\n")
+                    f.write(f"{feature_names[i]:40s} -> {feature_names[j]:40s} | {W_est[i,j]:8.4f}\n")
     print(f"✓ Saved edge list")
     
     # Save metadata
@@ -490,7 +509,6 @@ def save_results(W_est, feature_names, scaler, output_dir):
         'max_weight': float(np.max(np.abs(W_est))),
         'hyperparameters': {
             'lambda1': LAMBDA1,
-            'lambda2': LAMBDA2,
             'T': T,
             'mu_init': MU_INIT,
             'w_threshold': W_THRESHOLD
@@ -499,7 +517,7 @@ def save_results(W_est, feature_names, scaler, output_dir):
     }
     
     import json
-    with open(output_dir / f"metadata_{len(feature_names)}vars.json", 'w') as f:
+    with open(output_dir / f"metadata_{len(feature_names)}vars.json", 'w', encoding='utf-8') as f:
         json.dump(metadata, f, indent=2)
     print(f"✓ Saved metadata")
     
@@ -524,6 +542,12 @@ def main():
     # 2. Select variables
     selected_vars = select_variables(df, MAX_VARS, method=SELECTION_METHOD)
     df_selected = df[selected_vars]
+
+    print(f"\n{'='*80}")
+    print(f"SELECTED FEATURES ({len(selected_vars)}):")
+    print(f"{'='*80}")
+    for i, var in enumerate(selected_vars, 1):
+        print(f"{i:3d}. {var}")
     
     # 3. Preprocess
     X_scaled, feature_names, scaler = preprocess_data(df_selected)
@@ -535,7 +559,7 @@ def main():
     
     constraints = create_constraints(feature_names, verbose=True)
     exclude_edges, include_edges = constraints.get_dagma_constraints()
-    
+
     # 5. Run DAGMA
     W_est = run_dagma_with_constraints(X_scaled, feature_names, 
                                        exclude_edges, include_edges)
