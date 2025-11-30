@@ -24,6 +24,12 @@ def parse_args():
     ap.add_argument("--config", default="config.yaml", help="Config file pointing to curated parquet")
     ap.add_argument("--outdir", default="results/lingam", help="Where to write outputs")
     ap.add_argument("--max-vars", type=int, default=50, help="Cap features by variance (-1 for all)")
+    ap.add_argument(
+        "--weight-threshold",
+        type=float,
+        default=0.0,
+        help="Zero out edges with |weight| below this value before saving (e.g., 0.2, 0.3, 0.5)",
+    )
     return ap.parse_args()
 
 
@@ -73,18 +79,18 @@ def main():
     W = model.adjacency_matrix_
     cols = df.columns.tolist()
 
-    # Build edge list with weights
+    # Build edge list with weights (apply threshold if requested)
     edges = []
     for i, src in enumerate(cols):
         for j, tgt in enumerate(cols):
             if i == j:
                 continue
             w = float(W[i, j])
-            if w != 0:
+            if abs(w) >= args.weight_threshold:
                 edges.append((src, tgt, w))
 
     edges_sorted = sorted(edges, key=lambda x: abs(x[2]), reverse=True)
-    adj = (np.abs(W) > 0).astype(int)
+    adj = (np.abs(W) >= args.weight_threshold).astype(int)
 
     adj_path = outdir / "lingam_adj.csv"
     edge_path = outdir / "lingam_edges.csv"
@@ -98,6 +104,7 @@ def main():
             "n_samples": len(df),
             "n_edges": len(edges_sorted),
             "max_vars": args.max_vars,
+            "weight_threshold": args.weight_threshold,
             "elapsed_seconds": elapsed,
         },
         open(timing_path, "w"),
