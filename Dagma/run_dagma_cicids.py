@@ -37,7 +37,11 @@ from domain_constraints import create_constraints
 
 # ===== CONFIGURATION =====
 DATA_PATH = "../data/curated/CICIDS2017_continuous.parquet"  # Update to your path
-OUTPUT_DIR = "../results/dagma_thursday"
+
+# ========== CONSTRAINT TOGGLE ==========
+USE_CONSTRAINTS = False  # ← Change to False/True
+OUTPUT_DIR = "../results/dagma_no_constraints" if not USE_CONSTRAINTS else "../results/dagma_thursday"
+
 MAX_VARS = 68  # Number of variables to use (15, 20, 40, or 68)
 
 # DAGMA hyperparameters
@@ -552,29 +556,37 @@ def main():
     # 3. Preprocess
     X_scaled, feature_names, scaler = preprocess_data(df_selected)
     
-    # 4. Create constraints
-    print(f"\n{'='*80}")
-    print("CREATING DOMAIN CONSTRAINTS")
-    print(f"{'='*80}")
-    
-    constraints = create_constraints(feature_names, verbose=True)
-    exclude_edges, include_edges = constraints.get_dagma_constraints()
+    # 4. Create constraints (or skip if disabled)
+    if USE_CONSTRAINTS:
+        print(f"\n{'='*80}")
+        print("CREATING DOMAIN CONSTRAINTS")
+        print(f"{'='*80}")
+        
+        constraints = create_constraints(feature_names, verbose=True)
+        exclude_edges, include_edges = constraints.get_dagma_constraints()
+    else:
+        print(f"\n{'='*80}")
+        print("⚠️  RUNNING WITHOUT CONSTRAINTS")
+        print(f"{'='*80}")
+        exclude_edges = None
+        include_edges = None
 
     # 5. Run DAGMA
     W_est = run_dagma_with_constraints(X_scaled, feature_names, 
                                        exclude_edges, include_edges)
     
-    # 6. Verify constraints
-    print(f"\n{'='*80}")
-    print("VERIFYING CONSTRAINTS")
-    print(f"{'='*80}")
-    
-    violations = constraints.verify_constraints(W_est)
-    constraints.print_verification(violations)
-    
+    # 6. Verify constraints (only if constraints were used)
+    if USE_CONSTRAINTS:
+        violations = constraints.verify_constraints(W_est)
+        constraints.print_verification(violations)
+    else:
+        print(f"\n{'='*80}")
+        print("SKIPPING CONSTRAINT VERIFICATION (no constraints applied)")
+        print(f"{'='*80}")
+
     # 7. Visualize
     visualize_graph(W_est, feature_names, OUTPUT_DIR)
-    
+
     # 8. Save results
     save_results(W_est, feature_names, scaler, OUTPUT_DIR)
     
