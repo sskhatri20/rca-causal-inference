@@ -30,7 +30,7 @@ def parse_args():
     ap = argparse.ArgumentParser(description="Run DAGMA-DCE on curated data")
     ap.add_argument("--config", default="config.yaml", help="Config file pointing to curated parquet")
     ap.add_argument("--outdir", default="results/dagma_dce", help="Where to write outputs")
-    ap.add_argument("--max-vars", type=int, default=50, help="Cap features by variance")
+    ap.add_argument("--max-vars", type=int, default=68, help="Cap features by variance")
     ap.add_argument("--w-threshold", type=float, default=0.3, help="Edge weight threshold")
     ap.add_argument("--lambda1", type=float, default=0.02, help="L1 sparsity penalty")
     ap.add_argument("--lambda2", type=float, default=0.0, help="L2 penalty")
