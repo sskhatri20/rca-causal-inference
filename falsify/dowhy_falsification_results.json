@@ -1,0 +1,21 @@
+{
+  "configuration": {
+    "max_samples": 170000,
+    "n_permutations": 5,
+    "ran_basic": false,
+    "ran_with_suggestions": true
+  },
+  "original_graph": {
+    "nodes": 50,
+    "edges": 215,
+    "is_dag": true
+  },
+  "falsification_with_suggestions": {
+    "falsifiable": true,
+    "falsified": true
+  },
+  "refined_graph": {
+    "edges": 120,
+    "edges_removed": 95
+  }
+}

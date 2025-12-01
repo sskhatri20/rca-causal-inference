@@ -1,0 +1,42 @@
+raw_csv_dir: "./data/raw"
+work_dir: "./data/work"
+out_dir: "./data/curated"
+
+# Only include the Thursday morning web attacks file
+files_include:
+  - "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv"
+
+label_col: "Label"
+
+timestamp:
+  column: null
+  fallback: "file_order"
+  duration_col: "Flow Duration"
+
+split_ratios:
+  train: 0.7
+  val:   0.15
+  test:  0.15
+
+subset:
+  enabled: false
+  mode: "class_cap"
+  class_caps: {}
+
+discretize:
+  method: "quantile"
+  n_bins: 5
+  min_unique: 10
+
+feature_select:
+  max_na_frac: 0.2
+  drop_zero_var: true
+  whitelist: []
+  blacklist: []
+
+outputs:
+  continuous_parquet: "CICIDS2017_thursday_continuous.parquet"
+  discrete_parquet:   "CICIDS2017_thursday_discrete_q5.parquet"
+  meta_json:          "meta_thursday.json"
+  time_masks_npz:     "time_masks_thursday.npz"
+  splits_json:        "splits_thursday.json"

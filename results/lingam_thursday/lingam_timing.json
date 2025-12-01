@@ -1,7 +1,8 @@
 {
   "n_variables": 50,
   "n_samples": 170366,
-  "n_edges": 775,
+  "n_edges": 215,
   "max_vars": 50,
-  "elapsed_seconds": 332.60685420036316
+  "weight_threshold": 0.5,
+  "elapsed_seconds": 334.69909477233887
 }

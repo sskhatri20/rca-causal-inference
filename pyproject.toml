@@ -31,3 +31,4 @@ pyarrow = "^22.0.0"
 pyyaml = "^6.0.3"
 dagma = "^1.1.1"
 lingam = "^1.8.2"
+dowhy = {version = "0.10.0", extras = ["gcm"]}
