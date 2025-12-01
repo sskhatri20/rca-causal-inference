@@ -1,0 +1,171 @@
+======================================================================
+DAGMA FALSIFICATION - CONFIGURATION
+======================================================================
+MAX_SAMPLES: 100
+n_permutations: 2
+RUN_BASIC_FALSIFICATION: False
+RUN_WITH_SUGGESTIONS: True
+OUTPUT_DIR: falsify/dagma
+======================================================================
+
+✓ Libraries imported
+
+======================================================================
+LOADING DATA AND DAGMA GRAPH
+======================================================================
+✓ Loaded DAGMA adjacency matrix: (68, 68)
+✓ Loaded 68 feature names
+✓ Converted to binary adjacency matrix
+  Edges found: 100
+✓ Sampled 100 rows for faster computation
+✓ Data shape: (100, 68)
+✓ Graph: 68 nodes, 100 edges
+
+======================================================================
+DAG VERIFICATION
+======================================================================
+
+Is this graph a DAG? True
+✅ Graph is a valid DAG - no cycles found!
+✓ Saved graph after DAG verification: falsify\dagma\output_graph_dag_verified.png
+
+✓ Ready for falsification
+
+======================================================================
+PREPARING DATA FOR FALSIFICATION
+======================================================================
+Graph size: 68 variables
+⚠️  Large graph detected - applying standardization...
+✓ Data standardized and clipped
+  Range: [-1.66, 9.95]
+✓ Data ready: (100, 68)
+
+======================================================================
+DEFINING INDEPENDENCE TEST
+======================================================================
+✓ Independence test defined (GCM with Gradient Boosting)
+
+⏱️  Skipping basic falsification (RUN_BASIC_FALSIFICATION=False)
+
+======================================================================
+RUNNING FALSIFICATION WITH EDGE SUGGESTIONS
+======================================================================
+
+This will:
+  1. Test Local Markov Conditions (LMCs)
+  2. Run permutation tests
+  3. Calculate p-values
+  4. Suggest which edges to remove
+
+⏱️  Started at: 13:26:29
+⏱️  Estimated time: ~1-3 minutes
+
+Test permutations of given graph: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 2/2 [02:39<00:00, 79.68s/it]
+
+⏱️  Completed in 4.08 minutes (244.8 seconds)
+✓ Saved falsification with suggestions: falsify\dagma\output_falsify_with_suggestions_0.png
+
+======================================================================
+FALSIFICATION RESULTS (WITH SUGGESTIONS)
+======================================================================
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is informative because 0 / 2 of the permutations lie in the Markov                      |
+| equivalence class of the given DAG (p-value: 0.00).                                                   |
+| The given DAG violates 468/3818 LMCs and is better than 100.0% of the permuted DAGs (p-value: 0.00).  |
+| Based on the provided significance level (0.05) and because the DAG is informative,                   |
+| we do not reject the DAG.                                                                             |
++-------------------------------------------------------------------------------------------------------+
+|                                              Suggestions                                              |
++-------------------------------------------------------------------------------------------------------+
+| Causal Minimality | - Remove edge flow_packets_s --> flow_bytes_s                                     |
+|                   | - Remove edge fwd_packets_s --> flow_bytes_s                                      |
+|                   | - Remove edge fwd_iat_max --> idle_max                                            |
+|                   | - Remove edge flow_iat_max --> idle_max                                           |
+|                   | - Remove edge flow_iat_std --> bwd_iat_mean                                       |
+|                   | - Remove edge fwd_iat_min --> bwd_iat_mean                                        |
+|                   | - Remove edge fwd_iat_mean --> fwd_iat_min                                        |
+|                   | - Remove edge bwd_iat_mean --> bwd_iat_min                                        |
+|                   | - Remove edge flow_iat_std --> flow_iat_mean                                      |
+|                   | - Remove edge flow_iat_max --> flow_iat_mean                                      |
+|                   | - Remove edge fwd_iat_min --> fwd_iat_std                                         |
+|                   | - Remove edge flow_iat_mean --> fwd_iat_std                                       |
+|                   | - Remove edge fwd_iat_max --> fwd_iat_std                                         |
+|                   | - Remove edge total_length_of_bwd_packets --> subflow_bwd_bytes                   |
+|                   | - Remove edge bwd_iat_min --> bwd_iat_std                                         |
+|                   | - Remove edge fwd_iat_std --> bwd_iat_std                                         |
+|                   | - Remove edge flow_iat_mean --> flow_iat_min                                      |
+|                   | - Remove edge idle_max --> idle_std                                               |
+|                   | - Remove edge active_max --> active_mean                                          |
+|                   | - Remove edge active_mean --> active_std                                          |
+|                   | - Remove edge subflow_fwd_bytes --> packet_length_variance                        |
+|                   | - Remove edge destination_port --> fwd_packets_s                                  |
+|                   | - Remove edge flow_bytes_s --> bwd_packets_s                                      |
+|                   | - Remove edge fwd_header_length_1 --> fwd_header_length                           |
+|                   | - Remove edge subflow_bwd_packets --> fwd_header_length_1                         |
+|                   | - Remove edge total_backward_packets --> fwd_header_length_1                      |
+|                   | - Remove edge subflow_fwd_bytes --> total_length_of_fwd_packets                   |
+|                   | - Remove edge act_data_pkt_fwd --> subflow_fwd_bytes                              |
+|                   | - Remove edge subflow_bwd_packets --> total_backward_packets                      |
+|                   | - Remove edge subflow_bwd_bytes --> subflow_bwd_packets                           |
+|                   | - Remove edge total_length_of_bwd_packets --> subflow_bwd_packets                 |
+|                   | - Remove edge total_fwd_packets --> subflow_fwd_packets                           |
+|                   | - Remove edge total_fwd_packets --> act_data_pkt_fwd                              |
+|                   | - Remove edge subflow_fwd_packets --> act_data_pkt_fwd                            |
+|                   | - Remove edge packet_length_std --> bwd_packet_length_std                         |
+|                   | - Remove edge bwd_packet_length_max --> bwd_packet_length_std                     |
+|                   | - Remove edge packet_length_std --> fwd_packet_length_std                         |
+|                   | - Remove edge average_packet_size --> fwd_packet_length_mean                      |
+|                   | - Remove edge avg_bwd_segment_size --> fwd_packet_length_mean                     |
+|                   | - Remove edge bwd_packet_length_mean --> fwd_packet_length_mean                   |
+|                   | - Remove edge bwd_packet_length_max --> fwd_packet_length_mean                    |
+|                   | - Remove edge bwd_packet_length_std --> bwd_packet_length_min                     |
+|                   | - Remove edge fwd_packet_length_mean --> fwd_packet_length_min                    |
+|                   | - Remove edge fwd_packet_length_std --> fwd_packet_length_min                     |
+|                   | - Remove edge packet_length_std --> min_packet_length                             |
+|                   | - Remove edge avg_bwd_segment_size --> min_packet_length                          |
+|                   | - Remove edge packet_length_variance --> min_packet_length                        |
+|                   | - Remove edge fwd_packet_length_std --> min_packet_length                         |
+|                   | - Remove edge fwd_packet_length_mean --> min_packet_length                        |
++-------------------------------------------------------------------------------------------------------+
+
+✓ Graph is falsifiable: True
+✓ Graph is falsified: False
+
+✅ NOT REJECTED: The graph is consistent with the data
+
+======================================================================
+VISUALIZING LMC VIOLATIONS
+======================================================================
+✓ Saved LMC violations: falsify\dagma\output_lmc_violations.png
+
+======================================================================
+VISUALIZING EDGE SUGGESTIONS
+======================================================================
+✓ Saved edge suggestions: falsify\dagma\output_edge_suggestions.png
+
+======================================================================
+APPLYING EDGE SUGGESTIONS
+======================================================================
+✓ Original graph: 100 edges
+✓ Refined graph: 51 edges
+✓ Edges removed: 49
+✓ Saved refined graph: falsify\dagma\output_refined_graph.png
+✓ Saved: falsify\dagma\dagma_refined_adj.csv
+
+======================================================================
+SAVING FINAL RESULTS
+======================================================================
+✓ Saved: falsify\dagma\dowhy_falsification_results.json
+
+======================================================================
+✅ DAGMA FALSIFICATION COMPLETE!
+======================================================================
+
+Output directory: falsify/dagma/
+Output files:
+  - dowhy_falsification_results.json (summary)
+  - output_*.png (visualizations)
+  - dagma_refined_adj.csv (improved graph)
+======================================================================

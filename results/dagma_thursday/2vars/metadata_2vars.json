@@ -1,0 +1,13 @@
+{
+  "timestamp": "2025-11-29T00:16:59.340956",
+  "num_variables": 2,
+  "num_edges": 0,
+  "max_weight": 0.0,
+  "hyperparameters": {
+    "lambda1": 0.02,
+    "T": 5,
+    "mu_init": 1.0,
+    "w_threshold": 0.3
+  },
+  "is_dag": true
+}

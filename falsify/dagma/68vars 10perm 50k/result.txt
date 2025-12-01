@@ -1,0 +1,138 @@
+======================================================================
+DAGMA FALSIFICATION - CONFIGURATION
+======================================================================
+MAX_SAMPLES: 50000
+n_permutations: 10
+RUN_BASIC_FALSIFICATION: False
+RUN_WITH_SUGGESTIONS: True
+OUTPUT_DIR: falsify/dagma
+======================================================================
+
+✓ Libraries imported
+
+======================================================================
+LOADING DATA AND DAGMA GRAPH
+======================================================================
+✓ Loaded DAGMA adjacency matrix: (68, 68)
+✓ Loaded 68 feature names
+✓ Converted to binary adjacency matrix
+  Edges found: 100
+
+⚠️  Cleaning data...
+  Found 20 NaN values - filling with 0
+  Found 250 Inf values - replacing with max/min finite values
+✓ Data cleaned and verified: no NaN or Inf
+✓ Sampled 50,000 rows for faster computation
+✓ Data shape: (50000, 68)
+✓ Graph: 68 nodes, 100 edges
+
+======================================================================
+DAG VERIFICATION
+======================================================================
+
+Is this graph a DAG? True
+✅ Graph is a valid DAG - no cycles found!
+✓ Saved graph after DAG verification: falsify\dagma\output_graph_dag_verified.png
+
+✓ Ready for falsification
+
+======================================================================
+PREPARING DATA FOR FALSIFICATION
+======================================================================
+Graph size: 68 variables
+⚠️  Large graph detected - applying standardization...
+✓ Data standardized and clipped
+  Range: [-8.65, 10.00]
+✓ Data ready: (50000, 68)
+
+======================================================================
+DEFINING INDEPENDENCE TEST
+======================================================================
+✓ Independence test defined (GCM with Gradient Boosting)
+
+⏱️  Skipping basic falsification (RUN_BASIC_FALSIFICATION=False)
+
+======================================================================
+RUNNING FALSIFICATION WITH EDGE SUGGESTIONS
+======================================================================
+
+This will:
+  1. Test Local Markov Conditions (LMCs)
+  2. Run permutation tests
+  3. Calculate p-values
+  4. Suggest which edges to remove
+
+⏱️  Started at: 14:29:50
+⏱️  Estimated time: ~7-14 minutes
+
+Test permutations of given graph: 100%|████████████████████████████████████████████████████████████████████████████████████████████| 10/10 [5:44:40<00:00, 2068.05s/it]
+
+⏱️  Completed in 384.63 minutes (23077.9 seconds)
+✓ Saved falsification with suggestions: falsify\dagma\output_falsify_with_suggestions_0.png
+
+======================================================================
+FALSIFICATION RESULTS (WITH SUGGESTIONS)
+======================================================================
++-------------------------------------------------------------------------------------------------------+
+|                                         Falsification Summary                                         |
++-------------------------------------------------------------------------------------------------------+
+| The given DAG is informative because 0 / 10 of the permutations lie in the Markov                     |
+| equivalence class of the given DAG (p-value: 0.00).                                                   |
+| The given DAG violates 2523/3818 LMCs and is better than 100.0% of the permuted DAGs (p-value: 0.00). |
+| Based on the provided significance level (0.05) and because the DAG is informative,                   |
+| we do not reject the DAG.                                                                             |
++-------------------------------------------------------------------------------------------------------+
+|                                              Suggestions                                              |
++-------------------------------------------------------------------------------------------------------+
+| Causal Minimality | - Remove edge fwd_packets_s --> flow_bytes_s                                      |
+|                   | - Remove edge flow_bytes_s --> bwd_packets_s                                      |
+|                   | - Remove edge total_backward_packets --> fwd_header_length_1                      |
+|                   | - Remove edge subflow_bwd_packets --> fwd_header_length_1                         |
+|                   | - Remove edge subflow_bwd_bytes --> subflow_bwd_packets                           |
+|                   | - Remove edge total_length_of_bwd_packets --> subflow_bwd_packets                 |
+|                   | - Remove edge total_fwd_packets --> act_data_pkt_fwd                              |
+|                   | - Remove edge subflow_fwd_packets --> act_data_pkt_fwd                            |
+|                   | - Remove edge bwd_packet_length_mean --> fwd_packet_length_mean                   |
+|                   | - Remove edge avg_bwd_segment_size --> fwd_packet_length_mean                     |
+|                   | - Remove edge packet_length_std --> min_packet_length                             |
+|                   | - Remove edge packet_length_variance --> min_packet_length                        |
++-------------------------------------------------------------------------------------------------------+
+
+✓ Graph is falsifiable: True
+✓ Graph is falsified: False
+
+✅ NOT REJECTED: The graph is consistent with the data
+
+======================================================================
+VISUALIZING LMC VIOLATIONS
+======================================================================
+✓ Saved LMC violations: falsify\dagma\output_lmc_violations.png
+
+======================================================================
+VISUALIZING EDGE SUGGESTIONS
+======================================================================
+✓ Saved edge suggestions: falsify\dagma\output_edge_suggestions.png
+
+======================================================================
+APPLYING EDGE SUGGESTIONS
+======================================================================
+✓ Original graph: 100 edges
+✓ Refined graph: 88 edges
+✓ Edges removed: 12
+✓ Saved refined graph: falsify\dagma\output_refined_graph.png
+✓ Saved: falsify\dagma\dagma_refined_adj.csv
+
+======================================================================
+SAVING FINAL RESULTS
+======================================================================
+✓ Saved: falsify\dagma\dowhy_falsification_results.json
+
+======================================================================
+✅ DAGMA FALSIFICATION COMPLETE!
+======================================================================
+
+Output directory: falsify/dagma/
+Output files:
+  - dowhy_falsification_results.json (summary)
+  - output_*.png (visualizations)
+  - dagma_refined_adj.csv (improved graph)

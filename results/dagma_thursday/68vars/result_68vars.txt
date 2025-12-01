@@ -1,0 +1,160 @@
+✓ DAGMA completed in 73.17 seconds (1.22 minutes)
+✓ Result is a valid DAG
+
+================================================================================
+ADJACENCY MATRIX STATISTICS
+================================================================================
+Number of edges: 126
+Max weight: 3.8533
+Mean non-zero weight: 0.7851
+Sparsity: 97.28%
+
+================================================================================
+VERIFYING CONSTRAINTS
+================================================================================
+
+================================================================================
+CONSTRAINT VERIFICATION RESULTS
+================================================================================
+
+⚠️  Found 88 constraint violations:
+
+❓ Missing Required Edges (6):
+  (Note: These are soft constraints in DAGMA)
+  - total_fwd_packets → fwd_packet_length_min
+  - total_backward_packets → bwd_packet_length_max
+  - fwd_iat_total → fwd_iat_mean
+  - flow_duration → flow_packets_s
+  - total_fwd_packets → fwd_packet_length_max
+  - total_length_of_bwd_packets → bwd_packet_length_mean
+
+⚠️  Parent-Only Violations (14):
+  - fwd_iat_total → flow_duration (weight: 0.9052)
+  - subflow_fwd_bytes → total_length_of_fwd_packets (weight: 0.9798)
+  - ack_flag_count → urg_flag_count (weight: 0.5021)
+  - fwd_psh_flags → syn_flag_count (weight: 0.9799)
+  - min_packet_length → ack_flag_count (weight: -0.7159)
+  - psh_flag_count → ack_flag_count (weight: -0.7085)
+  - total_fwd_packets → total_backward_packets (weight: 0.9782)
+  - fwd_iat_total → bwd_iat_total (weight: 0.9560)
+  - subflow_bwd_bytes → total_length_of_bwd_packets (weight: 0.9757)
+  - max_packet_length → psh_flag_count (weight: 0.7095)
+  - ack_flag_count → destination_port (weight: 0.6605)
+  - total_fwd_packets → fwd_header_length (weight: 0.4681)
+  - total_backward_packets → bwd_header_length (weight: 0.7597)
+  - total_length_of_fwd_packets → total_fwd_packets (weight: 0.8554)
+
+⚠️  Child-Only Violations (68):
+  - bwd_packet_length_mean → avg_bwd_segment_size (weight: 0.9792)
+  - bwd_packet_length_mean → fwd_packet_length_mean (weight: -0.7781)
+  - bwd_packet_length_mean → bwd_packet_length_min (weight: 0.8697)
+  - bwd_packet_length_std → bwd_packet_length_max (weight: 0.5486)
+  - bwd_packet_length_std → bwd_packet_length_min (weight: -0.5096)
+  - bwd_iat_max → idle_max (weight: 0.5279)
+  - bwd_iat_max → bwd_iat_std (weight: 0.5262)
+  - fwd_iat_max → flow_iat_max (weight: 0.9742)
+  - fwd_iat_max → idle_max (weight: 0.4313)
+  - fwd_iat_max → fwd_iat_std (weight: 0.4841)
+  - flow_iat_mean → flow_iat_min (weight: 1.3501)
+  - fwd_iat_std → bwd_iat_std (weight: 0.4920)
+  - packet_length_variance → bwd_packet_length_min (weight: -0.5131)
+  - packet_length_mean → bwd_packet_length_mean (weight: 0.7190)
+  - packet_length_mean → packet_length_std (weight: 0.8914)
+  - packet_length_mean → average_packet_size (weight: 0.9729)
+  - packet_length_mean → bwd_packet_length_min (weight: -0.3598)
+  - flow_bytes_s → bwd_packets_s (weight: -0.4353)
+  - idle_min → idle_std (weight: -3.7582)
+  - idle_mean → idle_min (weight: 0.9744)
+  - fwd_packets_s → flow_bytes_s (weight: -1.3688)
+  - fwd_packets_s → flow_packets_s (weight: 0.8932)
+  - fwd_packets_s → bwd_packets_s (weight: -1.1941)
+  - idle_max → idle_mean (weight: 0.9729)
+  - idle_max → idle_std (weight: 3.8533)
+  - fwd_iat_mean → flow_iat_mean (weight: 1.3057)
+  - flow_packets_s → flow_bytes_s (weight: 1.6225)
+  - flow_packets_s → bwd_packets_s (weight: 1.5288)
+  - active_mean → active_min (weight: 1.1962)
+  - active_mean → active_std (weight: 0.6914)
+  - packet_length_std → max_packet_length (weight: 0.3638)
+  - packet_length_std → bwd_packet_length_std (weight: 1.1930)
+  - packet_length_std → fwd_packet_length_mean (weight: 0.8132)
+  - packet_length_std → min_packet_length (weight: -0.8357)
+  - active_min → active_std (weight: -1.0687)
+  - avg_bwd_segment_size → bwd_packet_length_min (weight: 0.3867)
+  - active_max → active_mean (weight: 0.8224)
+  - active_max → active_min (weight: -0.3682)
+  - active_max → active_std (weight: 0.8220)
+  - bwd_packet_length_min → min_packet_length (weight: 0.5709)
+  - fwd_packet_length_mean → fwd_packet_length_std (weight: 0.4598)
+  - fwd_packet_length_mean → avg_fwd_segment_size (weight: 0.9799)
+  - fwd_packet_length_mean → bwd_packet_length_min (weight: 0.3012)
+  - fwd_packet_length_mean → fwd_packet_length_min (weight: 0.4251)
+  - flow_duration → flow_bytes_s (weight: -0.3156)
+  - flow_duration → bwd_iat_max (weight: -1.4822)
+  - flow_duration → bwd_iat_min (weight: -0.5841)
+  - flow_duration → fwd_iat_std (weight: -0.6287)
+  - flow_duration → fwd_packets_s (weight: -0.3738)
+  - flow_duration → bwd_packets_s (weight: -0.3946)
+  - average_packet_size → flow_bytes_s (weight: 0.5619)
+  - average_packet_size → fwd_packet_length_mean (weight: 0.8952)
+  - average_packet_size → min_packet_length (weight: 0.3986)
+  - fwd_iat_min → fwd_iat_mean (weight: 0.7531)
+  - fwd_iat_min → fwd_iat_std (weight: -1.3029)
+  - bwd_iat_min → bwd_iat_mean (weight: 0.7296)
+  - bwd_iat_min → fwd_iat_min (weight: 0.8364)
+  - bwd_iat_min → bwd_iat_std (weight: -0.6157)
+  - flow_iat_std → bwd_iat_min (weight: 1.0788)
+  - flow_iat_std → flow_iat_mean (weight: -0.4090)
+  - flow_iat_std → fwd_iat_std (weight: 1.0527)
+  - flow_iat_std → flow_iat_min (weight: -1.0575)
+  - flow_iat_max → bwd_iat_max (weight: 0.9200)
+  - flow_iat_max → flow_iat_mean (weight: 0.3320)
+  - fwd_packet_length_std → fwd_packet_length_max (weight: 0.8063)
+  - fwd_packet_length_std → fwd_packet_length_min (weight: -0.5389)
+  - bwd_packet_length_max → max_packet_length (weight: 0.5504)
+  - bwd_packet_length_max → fwd_packet_length_mean (weight: -0.3570)
+
+================================================================================
+VISUALIZING GRAPH
+================================================================================
+✓ Graph: 68 nodes, 126 edges
+✓ Saved graph visualization to ..\results\dagma_thursday\dagma_graph_68vars.png
+
+================================================================================
+SAVING RESULTS
+================================================================================
+
+================================================================================
+PREPARING FOR FALSIFICATION
+================================================================================
+
+1. Checking for numerical issues:
+   NaN values: 0
+   Inf values: 0
+   NaN values: 0
+   Inf values: 0
+
+2. Weight statistics:
+   Max absolute weight: 3.8533
+
+4. Final graph statistics:
+   Number of edges: 126
+   Sparsity: 97.28%
+   Is DAG: ✓
+   Is DAG: ✓
+
+✓ Ready for falsification
+✓ Saved falsification-ready matrix
+✓ Saved adjacency matrix
+✓ Saved feature names
+✓ Saved edge list
+✓ Saved metadata
+
+✓ All results saved to: ..\results\dagma_thursday
+
+================================================================================
+✅ DAGMA PIPELINE COMPLETE
+================================================================================
+
+✅ DAGMA PIPELINE COMPLETE
+================================================================================
