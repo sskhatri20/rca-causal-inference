@@ -23,7 +23,7 @@ def parse_args():
     ap = argparse.ArgumentParser(description="Run DirectLiNGAM on curated data")
     ap.add_argument("--config", default="config.yaml", help="Config file pointing to curated parquet")
     ap.add_argument("--outdir", default="results/lingam", help="Where to write outputs")
-    ap.add_argument("--max-vars", type=int, default=50, help="Cap features by variance (-1 for all)")
+    ap.add_argument("--max-vars", type=int, default=68, help="Cap features by variance (-1 for all)")
     ap.add_argument(
         "--weight-threshold",
         type=float,
