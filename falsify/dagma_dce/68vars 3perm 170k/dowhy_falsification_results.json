@@ -1,0 +1,22 @@
+{
+  "algorithm": "DAGMA_unconstrained",
+  "configuration": {
+    "max_samples": "all",
+    "n_permutations": 3,
+    "ran_basic": false,
+    "ran_with_suggestions": true
+  },
+  "original_graph": {
+    "nodes": 68,
+    "edges": 82,
+    "is_dag": true
+  },
+  "falsification_with_suggestions": {
+    "falsifiable": true,
+    "falsified": false
+  },
+  "refined_graph": {
+    "edges": 80,
+    "edges_removed": 2
+  }
+}

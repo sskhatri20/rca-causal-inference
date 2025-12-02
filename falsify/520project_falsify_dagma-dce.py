@@ -22,7 +22,7 @@ warnings.filterwarnings('ignore')
 MAX_SAMPLES = None      # None = use all data, or set to 5000, 20000, etc.
 
 # Permutations for falsification (fewer = faster, more = more accurate)
-n_perm = 30             # 20 for 68 vars, 50 for 40 vars, 100 for 15-20 vars
+n_perm = 3             # 20 for 68 vars, 50 for 40 vars, 100 for 15-20 vars
 
 # What to run
 RUN_BASIC_FALSIFICATION = False   # Set True to run basic test first
@@ -54,7 +54,7 @@ print("\n✓ Libraries imported")
 
 # ========== LOAD DATA AND GRAPH ==========
 print("\n" + "="*70)
-print("LOADING DATA AND NOTEARS GRAPH")
+print("LOADING DATA AND DAGMA-DCE graph GRAPH")
 print("="*70)
 
 # Load data
