@@ -22,7 +22,7 @@ warnings.filterwarnings('ignore')
 MAX_SAMPLES = None      # None = use all data, or set to 5000, 20000, etc.
 
 # Permutations for falsification (fewer = faster, more = more accurate)
-n_perm = 5            # 20 for 68 vars, 50 for 40 vars, 100 for 15-20 vars
+n_perm = 3            # 20 for 68 vars, 50 for 40 vars, 100 for 15-20 vars
 
 # What to run
 RUN_BASIC_FALSIFICATION = False   # Set True to run basic test first
@@ -73,6 +73,7 @@ data = data.select_dtypes(include=['number'])
 
 # Load DAGMA adjacency matrix (numpy format, not CSV!)
 W_est = np.load('results/dagma_no_constraints/68vars/W_est_68vars_falsify.npy')
+# W_est = np.load('results/dagma_dce_thursday/dagma_adj.csv')
 print(f"✓ Loaded DAGMA adjacency matrix: {W_est.shape}")
 
 # Load feature names
