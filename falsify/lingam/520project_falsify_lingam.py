@@ -22,7 +22,7 @@ warnings.filterwarnings('ignore')
 from pathlib import Path
 
 # Resolve project root so paths work no matter where the script is run from
-BASE_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 # ========== CONFIGURATION SECTION ==========
 # Adjust these settings based on your needs
@@ -92,6 +92,8 @@ adj_matrix = pd.read_csv(adj_path, index_col=0)
 graph_vars = list(adj_matrix.columns)
 data = data[graph_vars]
 data = data.fillna(data.mean())
+# Replace inf/-inf before scaling to avoid failures
+data = data.replace([np.inf, -np.inf], 0)
 
 # Sample data if configured
 if MAX_SAMPLES and len(data) > MAX_SAMPLES:
