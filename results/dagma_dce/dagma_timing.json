@@ -1,12 +1,12 @@
 {
-  "n_variables": 50,
-  "n_samples": 2491350,
-  "n_edges": 56,
+  "n_variables": 68,
+  "n_samples": 529918,
+  "n_edges": 88,
   "w_threshold": 0.3,
   "lambda1": 0.02,
   "lambda2": 0.0,
   "max_iter": 500,
   "lr": 0.001,
   "h_tol": 1e-08,
-  "elapsed_seconds": 5.616071939468384
+  "elapsed_seconds": 19.485233068466187
 }

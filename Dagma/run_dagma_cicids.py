@@ -36,11 +36,11 @@ except ImportError:
 from domain_constraints import create_constraints
 
 # ===== CONFIGURATION =====
-DATA_PATH = "../data/curated/CICIDS2017_continuous.parquet"  # Update to your path
+DATA_PATH = "data/curated/CICIDS2017_continuous.parquet"  # Update to your path
 
 # ========== CONSTRAINT TOGGLE ==========
 USE_CONSTRAINTS = False  # ← Change to False/True
-OUTPUT_DIR = "../results/dagma_no_constraints" if not USE_CONSTRAINTS else "../results/dagma_thursday"
+OUTPUT_DIR = "results/dagma_no_constraints" if not USE_CONSTRAINTS else "results/dagma_thursday"
 
 MAX_VARS = 68  # Number of variables to use (15, 20, 40, or 68)
 

@@ -1,0 +1,65 @@
+(venv) PS E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project> python .\run_dagma_dce.py         
+Loading data: data\curated\CICIDS2017_continuous.parquet
+E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\run_dagma_dce.py:75: RuntimeWarning: invalid value encountered in subtract
+  X = np.nan_to_num((X - X.mean(axis=0)) / (X.std(axis=0) + 1e-8))
+E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\numpy\core\_methods.py:233: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+Running DAGMA-DCE ...
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 120500/120500.0 [00:19<00:00, 6256.17it/s]
+✓ DAGMA-DCE finished in 19.5s
+✓ Saved adjacency: results\dagma_dce\dagma_adj.csv
+✓ Saved edges:     results\dagma_dce\dagma_edges.csv
+(venv) PS E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project> python .\run_dagma_dce.py
+Loading data: data\curated\CICIDS2017_continuous.parquet
+E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\run_dagma_dce.py:75: RuntimeWarning: invalid value encountered in subtract
+  X = np.nan_to_num((X - X.mean(axis=0)) / (X.std(axis=0) + 1e-8))
+E:\UIC STUDY\Fall25\520\project\Project-Workspace-New\cs520-project\venv\lib\site-packages\numpy\core\_methods.py:233: RuntimeWarning: invalid value encountered in subtract
+  x = asanyarray(arr - arrmean)
+Running DAGMA-DCE ...
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 120500/120500.0 [00:19<00:00, 6256.17it/s] 
+✓ DAGMA-DCE finished in 19.5s
+✓ Saved adjacency: results\dagma_dce\dagma_adj.csv
+✓ Saved edges:     results\dagma_dce\dagma_edges.csv
+  x = asanyarray(arr - arrmean)
+Running DAGMA-DCE ...
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 120500/120500.0 [00:19<00:00, 6256.17it/s] 
+✓ DAGMA-DCE finished in 19.5s
+✓ Saved adjacency: results\dagma_dce\dagma_adj.csv
+✓ Saved edges:     results\dagma_dce\dagma_edges.csv
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████| 120500/120500.0 [00:19<00:00, 6256.17it/s] 
+✓ DAGMA-DCE finished in 19.5s
+✓ Saved adjacency: results\dagma_dce\dagma_adj.csv
+✓ Saved edges:     results\dagma_dce\dagma_edges.csv
+✓ Saved timing:    results\dagma_dce\dagma_timing.json
+✓ DAGMA-DCE finished in 19.5s
+✓ Saved adjacency: results\dagma_dce\dagma_adj.csv
+✓ Saved edges:     results\dagma_dce\dagma_edges.csv
+✓ Saved timing:    results\dagma_dce\dagma_timing.json
+✓ Saved adjacency: results\dagma_dce\dagma_adj.csv
+✓ Saved edges:     results\dagma_dce\dagma_edges.csv
+✓ Saved timing:    results\dagma_dce\dagma_timing.json
+✓ Saved edges:     results\dagma_dce\dagma_edges.csv
+✓ Saved timing:    results\dagma_dce\dagma_timing.json
+✓ Saved timing:    results\dagma_dce\dagma_timing.json
+
+Top edges (by |weight|):
+Top edges (by |weight|):
+   1. idle_max -> idle_std (w=3.1265)
+   2. idle_min -> idle_std (w=-2.9688)
+   3. bwd_iat_min -> bwd_iat_std (w=-1.4013)
+   4. active_mean -> active_min (w=1.2336)
+   5. fwd_iat_mean -> flow_iat_mean (w=1.1898)
+   3. bwd_iat_min -> bwd_iat_std (w=-1.4013)
+   4. active_mean -> active_min (w=1.2336)
+   5. fwd_iat_mean -> flow_iat_mean (w=1.1898)
+   6. min_seg_size_forward -> fwd_header_length_1 (w=1.1162)
+   7. flow_iat_mean -> flow_iat_min (w=1.0886)
+   4. active_mean -> active_min (w=1.2336)
+   5. fwd_iat_mean -> flow_iat_mean (w=1.1898)
+   6. min_seg_size_forward -> fwd_header_length_1 (w=1.1162)
+   7. flow_iat_mean -> flow_iat_min (w=1.0886)
+   6. min_seg_size_forward -> fwd_header_length_1 (w=1.1162)
+   7. flow_iat_mean -> flow_iat_min (w=1.0886)
+   8. total_fwd_packets -> subflow_fwd_packets (w=0.9853)
+   9. total_length_of_fwd_packets -> subflow_fwd_bytes (w=0.9828)
+  10. fwd_header_length_1 -> fwd_header_length (w=0.9770)

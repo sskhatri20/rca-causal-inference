@@ -1,0 +1,60 @@
+✓ DAGMA completed in 61.82 seconds (1.03 minutes)
+✓ Result is a valid DAG
+
+================================================================================
+ADJACENCY MATRIX STATISTICS
+================================================================================
+Number of edges: 99
+Max weight: 3.2952
+Mean non-zero weight: 0.7823
+Sparsity: 97.86%
+
+================================================================================
+SKIPPING CONSTRAINT VERIFICATION (no constraints applied)
+================================================================================
+
+================================================================================
+VISUALIZING GRAPH
+================================================================================
+✓ Graph: 68 nodes, 99 edges
+✓ Saved graph visualization to results\dagma_no_constraints\dagma_graph_68vars.png
+
+================================================================================
+SAVING RESULTS
+================================================================================
+
+================================================================================
+PREPARING FOR FALSIFICATION
+================================================================================
+
+1. Checking for numerical issues:
+   NaN values: 0
+   Inf values: 0
+
+2. Weight statistics:
+   Max absolute weight: 3.2952
+
+4. Final graph statistics:
+   Number of edges: 99
+   Sparsity: 97.86%
+   Is DAG: ✓
+
+✓ Ready for falsification
+✓ Saved falsification-ready matrix
+✓ Saved adjacency matrix
+✓ Saved feature names
+✓ Saved edge list
+✓ Saved metadata
+
+✓ All results saved to: results\dagma_no_constraints
+
+================================================================================
+✅ DAGMA PIPELINE COMPLETE
+================================================================================
+
+Next steps:
+1. Review graph visualization: results/dagma_no_constraints/dagma_graph_68vars.png
+2. Inspect edge list: results/dagma_no_constraints/edge_list_68vars.txt
+3. Run falsification: Use W_est_68vars.npy with DoWhy
+4. Compare with NOTEARS/PC/GES results
+================================================================================
