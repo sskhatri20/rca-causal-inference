@@ -1,0 +1,21 @@
+chain_id,length,path
+1,6,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets
+2,6,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length
+3,5,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length
+4,5,total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets
+5,5,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1
+6,4,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1
+7,4,total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length
+8,4,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length
+9,4,fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets
+10,3,packet_length_std → psh_flag_count → init_win_bytes_backward
+11,3,subflow_bwd_packets → total_backward_packets → fwd_header_length
+12,3,total_backward_packets → fwd_header_length → fwd_header_length_1
+13,3,ack_flag_count → fwd_psh_flags → syn_flag_count
+14,3,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets
+15,3,fwd_header_length → fwd_header_length_1 → bwd_header_length
+16,3,bwd_iat_mean → bwd_iat_total → flow_duration
+17,3,bwd_iat_min → bwd_iat_total → flow_duration
+18,3,bwd_iat_max → bwd_iat_total → flow_duration
+19,3,fwd_header_length_1 → bwd_header_length → total_fwd_packets
+20,3,flow_iat_std → fwd_iat_mean → fwd_iat_min

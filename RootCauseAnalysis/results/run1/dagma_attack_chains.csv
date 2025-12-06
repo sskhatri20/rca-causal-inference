@@ -1,0 +1,45 @@
+chain_id,length,path
+1,5,packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → fwd_packet_length_min
+2,5,packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length
+3,5,packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → avg_fwd_segment_size
+4,5,packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → fwd_packet_length_std
+5,4,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → fwd_packet_length_min
+6,4,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length
+7,4,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → avg_fwd_segment_size
+8,4,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → fwd_packet_length_std
+9,4,packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean
+10,4,packet_length_mean → avg_bwd_segment_size → fwd_packet_length_mean → fwd_packet_length_min
+11,4,packet_length_mean → avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length
+12,4,packet_length_mean → avg_bwd_segment_size → fwd_packet_length_mean → avg_fwd_segment_size
+13,4,packet_length_mean → avg_bwd_segment_size → fwd_packet_length_mean → fwd_packet_length_std
+14,4,flow_iat_std → fwd_iat_mean → fwd_iat_min → bwd_iat_mean
+15,3,average_packet_size → fwd_packet_length_mean → fwd_packet_length_min
+16,3,average_packet_size → fwd_packet_length_mean → min_packet_length
+17,3,average_packet_size → fwd_packet_length_mean → avg_fwd_segment_size
+18,3,average_packet_size → fwd_packet_length_mean → fwd_packet_length_std
+19,3,bwd_packet_length_max → fwd_packet_length_mean → fwd_packet_length_min
+20,3,bwd_packet_length_max → fwd_packet_length_mean → min_packet_length
+21,3,bwd_packet_length_max → bwd_iat_total → flow_duration
+22,3,bwd_packet_length_max → fwd_packet_length_mean → avg_fwd_segment_size
+23,3,bwd_packet_length_max → fwd_packet_length_mean → fwd_packet_length_std
+24,3,packet_length_std → fwd_packet_length_mean → fwd_packet_length_min
+25,3,packet_length_std → fwd_packet_length_mean → min_packet_length
+26,3,packet_length_std → fwd_packet_length_mean → avg_fwd_segment_size
+27,3,packet_length_std → fwd_packet_length_mean → fwd_packet_length_std
+28,3,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean
+29,3,avg_bwd_segment_size → fwd_packet_length_mean → fwd_packet_length_min
+30,3,avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length
+31,3,avg_bwd_segment_size → fwd_packet_length_mean → avg_fwd_segment_size
+32,3,avg_bwd_segment_size → fwd_packet_length_mean → fwd_packet_length_std
+33,3,bwd_packet_length_mean → fwd_packet_length_mean → fwd_packet_length_min
+34,3,bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length
+35,3,bwd_packet_length_mean → fwd_packet_length_mean → avg_fwd_segment_size
+36,3,bwd_packet_length_mean → fwd_packet_length_mean → fwd_packet_length_std
+37,3,act_data_pkt_fwd → subflow_fwd_bytes → packet_length_variance
+38,3,act_data_pkt_fwd → subflow_fwd_bytes → total_length_of_fwd_packets
+39,3,fwd_iat_mean → fwd_iat_min → bwd_iat_mean
+40,3,packet_length_mean → avg_bwd_segment_size → fwd_packet_length_mean
+41,3,packet_length_mean → avg_bwd_segment_size → min_packet_length
+42,3,packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean
+43,3,flow_iat_mean → fwd_iat_std → bwd_iat_std
+44,3,flow_iat_std → fwd_iat_mean → fwd_iat_min

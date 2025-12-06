@@ -1,0 +1,40 @@
+{
+  "analysis_type": "differential_causal_analysis",
+  "comparison": "Monday (normal) vs Thursday (attack)",
+  "algorithms": {
+    "DAGMA": {
+      "normal_graph": {
+        "nodes": 68,
+        "edges": 99
+      },
+      "attack_graph": {
+        "nodes": 68,
+        "edges": 91
+      },
+      "differential": {
+        "attack_specific_edges": 34,
+        "normal_specific_edges": 42,
+        "common_edges": 57,
+        "attack_specificity_pct": 37.362637362637365,
+        "attack_chains": 44
+      }
+    },
+    "DAGMA-DCE": {
+      "normal_graph": {
+        "nodes": 68,
+        "edges": 88
+      },
+      "attack_graph": {
+        "nodes": 68,
+        "edges": 80
+      },
+      "differential": {
+        "attack_specific_edges": 25,
+        "normal_specific_edges": 33,
+        "common_edges": 55,
+        "attack_specificity_pct": 31.25,
+        "attack_chains": 20
+      }
+    }
+  }
+}
