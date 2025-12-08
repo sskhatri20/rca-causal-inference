@@ -1,0 +1,642 @@
+================================================================================
+ATTACK SIGNATURE DETECTION - DIFFERENTIAL CAUSAL ANALYSIS
+================================================================================
+
+📝 All output is being logged to: analysis_log_20251207_002454.txt
+⏱️  Started at: 2025-12-07 00:24:54
+================================================================================
+
+Input directories:
+  DAGMA: dagma
+  DAGMA-DCE: dagma_dce
+
+Output directory: results
+
+================================================================================
+LOADING GRAPHS
+================================================================================
+
+--- DAGMA ---
+  Normal: 68 nodes, 99 edges
+  Attack: 68 nodes, 91 edges
+
+--- DAGMA-DCE ---
+  Normal: 68 nodes, 88 edges
+  Attack: 68 nodes, 80 edges
+
+================================================================================
+DIFFERENTIAL ANALYSIS
+================================================================================
+
+================================================================================
+DAGMA - ATTACK SIGNATURES
+================================================================================
+
+📊 Edge Distribution:
+  Attack-specific edges:   34 (appear only during attacks)
+  Normal-specific edges:   42 (disappear during attacks)
+  Common edges:            57 (baseline behavior)
+  Total attack edges:      91
+  Total normal edges:      99
+
+  Attack-specific ratio:  37.4% of attack graph
+  Normal-specific ratio:  42.4% of normal graph
+
+🎯 ATTACK-SPECIFIC EDGES - THREE RANKING METHODS:
+
+================================================================================
+
+📊 METHOD 1: RANKED BY WEIGHT (Causal Strength)
+================================================================================
+Interpretation: Edges with strongest causal influence
+
+  Rank   Source                         Target                         Weight    
+  ------ ------------------------------ ------------------------------ ----------
+  1      fwd_iat_mean                   fwd_iat_min                        1.0169
+  2      flow_iat_std                   fwd_iat_mean                       0.9860
+  3      fwd_packet_length_mean         avg_fwd_segment_size               0.9799
+  4      avg_bwd_segment_size           bwd_packet_length_mean             0.9798
+  5      total_length_of_bwd_packets    subflow_bwd_bytes                  0.9790
+  6      subflow_fwd_bytes              total_length_of_fwd_packets        0.9785
+  7      average_packet_size            fwd_packet_length_mean             0.9698
+  8      bwd_iat_total                  flow_duration                      0.9446
+  9      packet_length_mean             avg_bwd_segment_size               0.9166
+  10     packet_length_std              fwd_packet_length_mean             0.8509
+  11     avg_bwd_segment_size           fwd_packet_length_mean             0.7368
+  12     bwd_packet_length_max          bwd_iat_total                      0.6373
+  13     ack_flag_count                 down_up_ratio                      0.5660
+  14     ack_flag_count                 syn_flag_count                     0.5330
+  15     urg_flag_count                 down_up_ratio                      0.5309
+  16     bwd_packet_length_max          fwd_packet_length_mean             0.5263
+  17     psh_flag_count                 init_win_bytes_backward            0.5156
+  18     average_packet_size            flow_bytes_s                       0.4859
+  19     subflow_fwd_bytes              packet_length_variance             0.4803
+  20     fwd_header_length_1            fwd_header_length                  0.4761
+
+  ✓ Saved 34 edges to dagma_attack_edges_by_weight.csv
+
+📊 METHOD 2: RANKED BY BETWEENNESS CENTRALITY (Network Importance)
+================================================================================
+Interpretation: Edges critical for information flow (bottlenecks)
+
+  Rank   Source                         Target                         Betweenness  Weight    
+  ------ ------------------------------ ------------------------------ ------------ ----------
+  1      bwd_iat_total                  flow_duration                      0.026119     0.9446
+  2      bwd_packet_length_max          bwd_iat_total                      0.023705     0.6373
+  3      fwd_packet_length_mean         fwd_packet_length_std              0.022827     0.3448
+  4      subflow_fwd_bytes              packet_length_variance             0.020632     0.4803
+  5      act_data_pkt_fwd               subflow_fwd_bytes                  0.010755     0.3368
+  6      urg_flag_count                 syn_flag_count                     0.007463     0.3187
+  7      bwd_packet_length_max          fwd_packet_length_mean             0.007463     0.5263
+  8      avg_bwd_segment_size           fwd_packet_length_mean             0.007463     0.7368
+  9      packet_length_mean             avg_bwd_segment_size               0.005926     0.9166
+  10     flow_iat_mean                  fwd_iat_std                        0.004829     0.3781
+  11     bwd_packet_length_mean         fwd_packet_length_mean             0.003731     0.3983
+  12     ack_flag_count                 down_up_ratio                      0.003512     0.5660
+  13     average_packet_size            fwd_packet_length_mean             0.003512     0.9698
+  14     fwd_iat_std                    bwd_iat_std                        0.003292     0.4121
+  15     fwd_packet_length_mean         avg_fwd_segment_size               0.002414     0.9799
+  16     psh_flag_count                 init_win_bytes_backward            0.001756     0.5156
+  17     packet_length_std              fwd_packet_length_mean             0.001756     0.8509
+  18     avg_bwd_segment_size           bwd_packet_length_mean             0.001317     0.9798
+  19     fwd_iat_mean                   fwd_iat_min                        0.001317     1.0169
+  20     fwd_iat_max                    idle_max                           0.001097     0.3032
+
+  ✓ Saved 34 edges to dagma_attack_edges_by_importance.csv
+
+📊 METHOD 3: RANKED BY COMBINED SCORE (Weight + Importance)
+================================================================================
+Interpretation: Edges that are both strong AND critical
+Combined Score = 50% normalized betweenness + 50% normalized weight
+
+  Rank   Source                         Target                         Combined   Weight     Between.  
+  ------ ------------------------------ ------------------------------ ---------- ---------- ----------
+  1      bwd_iat_total                  flow_duration                      0.9645     0.9446   0.026119
+  2      bwd_packet_length_max          bwd_iat_total                      0.7671     0.6373   0.023705
+  3      subflow_fwd_bytes              packet_length_variance             0.6311     0.4803   0.020632
+  4      fwd_packet_length_mean         fwd_packet_length_std              0.6065     0.3448   0.022827
+  5      packet_length_mean             avg_bwd_segment_size               0.5641     0.9166   0.005926
+  6      average_packet_size            fwd_packet_length_mean             0.5441     0.9698   0.003512
+  7      fwd_packet_length_mean         avg_fwd_segment_size               0.5280     0.9799   0.002414
+  8      fwd_iat_mean                   fwd_iat_min                        0.5252     1.0169   0.001317
+  9      avg_bwd_segment_size           bwd_packet_length_mean             0.5070     0.9798   0.001317
+  10     avg_bwd_segment_size           fwd_packet_length_mean             0.5051     0.7368   0.007463
+  11     flow_iat_std                   fwd_iat_mean                       0.4932     0.9860   0.000439
+  12     subflow_fwd_bytes              total_length_of_fwd_packets        0.4895     0.9785   0.000439
+  13     total_length_of_bwd_packets    subflow_bwd_bytes                  0.4856     0.9790   0.000219
+  14     packet_length_std              fwd_packet_length_mean             0.4520     0.8509   0.001756
+  15     bwd_packet_length_max          fwd_packet_length_mean             0.4016     0.5263   0.007463
+  16     act_data_pkt_fwd               subflow_fwd_bytes                  0.3715     0.3368   0.010755
+  17     ack_flag_count                 down_up_ratio                      0.3455     0.5660   0.003512
+  18     urg_flag_count                 syn_flag_count                     0.2996     0.3187   0.007463
+  19     psh_flag_count                 init_win_bytes_backward            0.2871     0.5156   0.001756
+  20     flow_iat_mean                  fwd_iat_std                        0.2783     0.3781   0.004829
+
+  ✓ Saved 34 edges to dagma_attack_edges_by_combined.csv
+
+🔻 NORMAL-SPECIFIC EDGES (disappear during attacks):
+================================================================================
+
+Total: 42 edges
+
+  Rank   Source                         Target                         Normal Weight  Betweenness 
+  ------ ------------------------------ ------------------------------ -------------- ------------
+  1      min_seg_size_forward           fwd_header_length                      1.1058     0.000000
+  2      average_packet_size            avg_fwd_segment_size                   1.0341     0.003512
+  3      packet_length_std              avg_fwd_segment_size                   1.0248     0.003512
+  4      fwd_header_length              fwd_header_length_1                    0.9800     0.000658
+  5      avg_fwd_segment_size           fwd_packet_length_mean                 0.9799     0.003292
+  6      total_length_of_fwd_packets    subflow_fwd_bytes                      0.9799     0.000219
+  7      bwd_packet_length_mean         avg_bwd_segment_size                   0.9798     0.002195
+  8      subflow_fwd_packets            total_fwd_packets                      0.9796     0.000658
+  9      flow_duration                  bwd_iat_total                          0.9739     0.002414
+  10     subflow_bwd_bytes              total_length_of_bwd_packets            0.9709     0.001097
+  11     packet_length_mean             bwd_packet_length_mean                 0.9256     0.007463
+  12     bwd_packet_length_mean         avg_fwd_segment_size                   0.8128     0.007024
+  13     fwd_iat_min                    fwd_iat_mean                           0.7987     0.005707
+  14     min_seg_size_forward           bwd_header_length                      0.7923     0.000658
+  15     bwd_header_length              fwd_header_length                      0.6891     0.000878
+  16     bwd_iat_mean                   bwd_iat_std                            0.6802     0.000878
+  17     bwd_iat_min                    fwd_iat_min                            0.6785     0.003512
+  18     subflow_fwd_packets            subflow_bwd_packets                    0.6558     0.024363
+  19     subflow_fwd_packets            subflow_bwd_bytes                      0.6090     0.001317
+  20     bwd_packet_length_max          flow_duration                          0.5944     0.050483
+
+  ✓ Saved 42 edges to dagma_normal_specific_edges.csv
+
+📋 Feature Categories in Normal-Specific Edges:
+  Temporal       : 12 features ( 27.9%)
+    - bwd_iat_mean
+    - bwd_iat_min
+    - bwd_iat_std
+    ... and 9 more
+  Volume         : 11 features ( 25.6%)
+    - average_packet_size
+    - bwd_header_length
+    - fwd_header_length
+    ... and 8 more
+  Rate           :  2 features (  4.7%)
+    - bwd_packets_s
+    - flow_bytes_s
+  Statistical    : 12 features ( 27.9%)
+    - avg_bwd_segment_size
+    - avg_fwd_segment_size
+    - bwd_packet_length_max
+    ... and 9 more
+  Flags          :  3 features (  7.0%)
+    - ack_flag_count
+    - fin_flag_count
+    - psh_flag_count
+  Network        :  2 features (  4.7%)
+    - destination_port
+    - init_win_bytes_backward
+  Other          :  1 features (  2.3%)
+    - act_data_pkt_fwd
+
+📈 WEIGHT CHANGES (common edges that change strength):
+================================================================================
+
+  Rank   Source                       Target                       Normal     Attack     Change    
+  ------ ---------------------------- ---------------------------- ---------- ---------- ----------
+  1      bwd_iat_min                  bwd_iat_std                     -1.5312    -0.6546     0.8766
+  2      idle_min                     idle_std                        -3.1171    -3.7861    -0.6690
+  3      idle_max                     idle_std                         3.2952     3.9120     0.6168
+  4      fwd_iat_min                  fwd_iat_std                     -0.9756    -1.3605    -0.3849
+  5      flow_iat_std                 flow_iat_min                    -0.8019    -1.0921    -0.2902
+  6      flow_iat_std                 bwd_iat_mean                     0.9592     0.6754    -0.2838
+  7      active_min                   active_std                      -0.7992    -1.0686    -0.2694
+  8      flow_iat_std                 fwd_iat_std                      0.4863     0.7394     0.2531
+  9      active_mean                  active_std                       0.4980     0.6915     0.1935
+  10     fwd_packets_s                flow_bytes_s                    -1.5529    -1.3615     0.1914
+
+  ✓ Saved 57 weight changes to dagma_weight_changes.csv
+
+🔗 ATTACK PROPAGATION CHAINS (full causal paths with edge labeling):
+================================================================================
+  Found 1702 attack propagation chains (length 3-10 nodes)
+
+📊 Chain Composition:
+  Pure attack (100%):         44 chains (  2.6%)
+  Mostly attack (70-99%):     93 chains (  5.5%)
+  Mixed (30-69%):            1212 chains ( 71.2%)
+  Mostly common (<30%):      353 chains ( 20.7%)
+
+📊 Chain Length Distribution:
+
+  Length     Count      Percentage  
+  ---------- ---------- ------------
+  3 nodes   74                4.3%
+  4 nodes   129               7.6%
+  5 nodes   184              10.8%
+  6 nodes   229              13.5%
+  7 nodes   260              15.3%
+  8 nodes   263              15.5%
+  9 nodes   238              14.0%
+  10 nodes   190              11.2%
+  11 nodes   135               7.9%
+
+  Chain Length Statistics:
+    Overall average:     7.33 nodes
+    Median length:       7 nodes
+    Range:               3-11 nodes
+    Pure attack avg:     3.41 nodes
+    Mixed chains avg:    7.42 nodes
+
+  🏆 Top 5 Longest Attack Propagation Chains:
+  1. [11 nodes, 2 attack, 8 common] packet_length_variance → packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → fwd_packet_length_std → min_packet_length → ack_flag_count → ... (3 more)
+  2. [11 nodes, 2 attack, 8 common] packet_length_variance → packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → ... (3 more)
+  3. [11 nodes, 4 attack, 6 common] packet_length_variance → average_packet_size → packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → ... (3 more)
+  4. [11 nodes, 3 attack, 7 common] packet_length_variance → average_packet_size → packet_length_mean → avg_bwd_segment_size → fwd_packet_length_mean → fwd_packet_length_std → min_packet_length → ack_flag_count → ... (3 more)
+  5. [11 nodes, 3 attack, 7 common] packet_length_variance → average_packet_size → packet_length_mean → avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → ... (3 more)
+
+  📌 Example Pure Attack Chain (100% attack edges):
+    packet_length_mean → avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → fwd_packet_length_std
+
+  📌 Example Mixed Propagation Chain:
+    packet_length_variance(C) → average_packet_size(C) → packet_length_mean(A) → avg_bwd_segment_size(A) → bwd_packet_length_mean(A) → fwd_packet_length_mean(A) → min_packet_length(C) → ack_flag_count(C) → destination_port(C) → fwd_packets_s(C) → flow_bytes_s
+    Legend: (A)=attack edge, (C)=common edge
+
+  ✓ Saved all 1702 chains to dagma_attack_propagation_chains.csv
+  ✓ Saved chain length distribution to dagma_chain_length_distribution.csv
+
+📋 FEATURE CATEGORIES IN ATTACK-SPECIFIC EDGES:
+================================================================================
+  Temporal       : 11 features ( 26.8%)
+    - bwd_iat_mean
+    - bwd_iat_std
+    - bwd_iat_total
+    - flow_duration
+    - flow_iat_mean
+    ... and 6 more
+  Volume         : 11 features ( 26.8%)
+    - average_packet_size
+    - bwd_header_length
+    - fwd_header_length
+    - fwd_header_length_1
+    - subflow_bwd_bytes
+    ... and 6 more
+  Rate           :  2 features (  4.9%)
+    - down_up_ratio
+    - flow_bytes_s
+  Statistical    : 11 features ( 26.8%)
+    - avg_bwd_segment_size
+    - avg_fwd_segment_size
+    - bwd_packet_length_max
+    - bwd_packet_length_mean
+    - fwd_packet_length_mean
+    ... and 6 more
+  Flags          :  4 features (  9.8%)
+    - ack_flag_count
+    - psh_flag_count
+    - syn_flag_count
+    - urg_flag_count
+  Network        :  1 features (  2.4%)
+    - init_win_bytes_backward
+  Other          :  1 features (  2.4%)
+    - act_data_pkt_fwd
+
+📊 Creating visualizations...
+  ✓ Saved: results\dagma_attack_specific.png
+  ✓ Saved: results\dagma_normal_only.png
+
+================================================================================
+DAGMA-DCE - ATTACK SIGNATURES
+================================================================================
+
+📊 Edge Distribution:
+  Attack-specific edges:   25 (appear only during attacks)
+  Normal-specific edges:   33 (disappear during attacks)
+  Common edges:            55 (baseline behavior)
+  Total attack edges:      80
+  Total normal edges:      88
+
+  Attack-specific ratio:  31.2% of attack graph
+  Normal-specific ratio:  37.5% of normal graph
+
+🎯 ATTACK-SPECIFIC EDGES - THREE RANKING METHODS:
+
+================================================================================
+
+📊 METHOD 1: RANKED BY WEIGHT (Causal Strength)
+================================================================================
+Interpretation: Edges with strongest causal influence
+
+  Rank   Source                         Target                         Weight    
+  ------ ------------------------------ ------------------------------ ----------
+  1      bwd_iat_mean                   bwd_iat_total                      1.0355
+  2      bwd_iat_min                    bwd_iat_total                      1.0272
+  3      fwd_psh_flags                  syn_flag_count                     0.9900
+  4      rst_flag_count                 ece_flag_count                     0.9805
+  5      fwd_iat_mean                   fwd_iat_min                        0.9389
+  6      flow_iat_std                   fwd_iat_mean                       0.8722
+  7      bwd_iat_total                  flow_duration                      0.7901
+  8      subflow_fwd_bytes              total_length_of_fwd_packets        0.6054
+  9      urg_flag_count                 down_up_ratio                      0.5164
+  10     psh_flag_count                 init_win_bytes_backward            0.5104
+  11     ack_flag_count                 down_up_ratio                      0.4989
+  12     ack_flag_count                 fwd_psh_flags                      0.4459
+  13     subflow_bwd_packets            total_backward_packets             0.4264
+  14     bwd_iat_max                    bwd_iat_total                      0.4161
+  15     total_backward_packets         fwd_header_length                  0.4006
+  16     fwd_header_length              fwd_header_length_1                0.3968
+  17     fwd_header_length_1            bwd_header_length                  0.3958
+  18     bwd_header_length              total_fwd_packets                  0.3882
+  19     subflow_bwd_bytes              subflow_bwd_packets                0.3799
+  20     subflow_fwd_packets            act_data_pkt_fwd                   0.3744
+
+  ✓ Saved 25 edges to dagma_dce_attack_edges_by_weight.csv
+
+📊 METHOD 2: RANKED BY BETWEENNESS CENTRALITY (Network Importance)
+================================================================================
+Interpretation: Edges critical for information flow (bottlenecks)
+
+  Rank   Source                         Target                         Betweenness  Weight    
+  ------ ------------------------------ ------------------------------ ------------ ----------
+  1      ack_flag_count                 fwd_psh_flags                      0.005707     0.4459
+  2      fwd_header_length              fwd_header_length_1                0.005487     0.3968
+  3      total_backward_packets         fwd_header_length                  0.005268     0.4006
+  4      packet_length_std              psh_flag_count                     0.005268     0.3132
+  5      fwd_header_length_1            bwd_header_length                  0.005268     0.3958
+  6      subflow_bwd_packets            total_backward_packets             0.004609     0.4264
+  7      bwd_header_length              total_fwd_packets                  0.004609     0.3882
+  8      bwd_iat_total                  flow_duration                      0.003512     0.7901
+  9      subflow_bwd_bytes              subflow_bwd_packets                0.003512     0.3799
+  10     destination_port               fwd_packets_s                      0.003073     0.3113
+  11     fwd_psh_flags                  syn_flag_count                     0.003073     0.9900
+  12     ack_flag_count                 down_up_ratio                      0.002853     0.4989
+  13     max_packet_length              fwd_packet_length_mean             0.002634     0.3339
+  14     bwd_iat_max                    bwd_iat_total                      0.002634     0.4161
+  15     subflow_fwd_packets            act_data_pkt_fwd                   0.001975     0.3744
+  16     bwd_iat_min                    bwd_iat_total                      0.001975     1.0272
+  17     fwd_iat_max                    idle_max                           0.001756     0.3039
+  18     psh_flag_count                 init_win_bytes_backward            0.001317     0.5104
+  19     fwd_iat_std                    bwd_iat_std                        0.001317     0.3452
+  20     fwd_iat_mean                   fwd_iat_min                        0.000878     0.9389
+
+  ✓ Saved 25 edges to dagma_dce_attack_edges_by_importance.csv
+
+📊 METHOD 3: RANKED BY COMBINED SCORE (Weight + Importance)
+================================================================================
+Interpretation: Edges that are both strong AND critical
+Combined Score = 50% normalized betweenness + 50% normalized weight
+
+  Rank   Source                         Target                         Combined   Weight     Between.  
+  ------ ------------------------------ ------------------------------ ---------- ---------- ----------
+  1      fwd_psh_flags                  syn_flag_count                     0.7472     0.9900   0.003073
+  2      ack_flag_count                 fwd_psh_flags                      0.7153     0.4459   0.005707
+  3      bwd_iat_total                  flow_duration                      0.6892     0.7901   0.003512
+  4      fwd_header_length              fwd_header_length_1                0.6724     0.3968   0.005487
+  5      bwd_iat_min                    bwd_iat_total                      0.6691     1.0272   0.001975
+  6      total_backward_packets         fwd_header_length                  0.6550     0.4006   0.005268
+  7      fwd_header_length_1            bwd_header_length                  0.6526     0.3958   0.005268
+  8      packet_length_std              psh_flag_count                     0.6128     0.3132   0.005268
+  9      subflow_bwd_packets            total_backward_packets             0.6097     0.4264   0.004609
+  10     bwd_header_length              total_fwd_packets                  0.5913     0.3882   0.004609
+  11     fwd_iat_mean                   fwd_iat_min                        0.5303     0.9389   0.000878
+  12     bwd_iat_mean                   bwd_iat_total                      0.5000     1.0355   0.000000
+  13     rst_flag_count                 ece_flag_count                     0.4927     0.9805   0.000219
+  14     subflow_bwd_bytes              subflow_bwd_packets                0.4911     0.3799   0.003512
+  15     ack_flag_count                 down_up_ratio                      0.4909     0.4989   0.002853
+  16     flow_iat_std                   fwd_iat_mean                       0.4788     0.8722   0.000658
+  17     bwd_iat_max                    bwd_iat_total                      0.4317     0.4161   0.002634
+  18     destination_port               fwd_packets_s                      0.4196     0.3113   0.003073
+  19     max_packet_length              fwd_packet_length_mean             0.3920     0.3339   0.002634
+  20     psh_flag_count                 init_win_bytes_backward            0.3618     0.5104   0.001317
+
+  ✓ Saved 25 edges to dagma_dce_attack_edges_by_combined.csv
+
+🔻 NORMAL-SPECIFIC EDGES (disappear during attacks):
+================================================================================
+
+Total: 33 edges
+
+  Rank   Source                         Target                         Normal Weight  Betweenness 
+  ------ ------------------------------ ------------------------------ -------------- ------------
+  1      min_seg_size_forward           fwd_header_length_1                    1.1162     0.000000
+  2      total_length_of_fwd_packets    subflow_fwd_bytes                      0.9828     0.000219
+  3      fwd_header_length_1            fwd_header_length                      0.9770     0.000658
+  4      syn_flag_count                 fwd_psh_flags                          0.9764     0.000439
+  5      ece_flag_count                 rst_flag_count                         0.9725     0.000219
+  6      flow_duration                  bwd_iat_total                          0.9582     0.001536
+  7      min_seg_size_forward           bwd_header_length                      0.7902     0.000658
+  8      bwd_header_length              fwd_header_length_1                    0.6998     0.000878
+  9      fwd_iat_min                    fwd_iat_mean                           0.6643     0.002414
+  10     total_fwd_packets              total_length_of_bwd_packets            0.5869     0.000658
+  11     total_length_of_fwd_packets    total_fwd_packets                      0.5622     0.000878
+  12     flow_duration                  flow_iat_max                           0.5575     0.013828
+  13     avg_bwd_segment_size           packet_length_mean                     0.5449     0.004829
+  14     bwd_iat_mean                   bwd_iat_std                            0.5340     0.000439
+  15     bwd_iat_min                    fwd_iat_min                            0.5191     0.002853
+  16     active_max                     active_min                             0.4624     0.000439
+  17     total_backward_packets         subflow_bwd_packets                    0.4482     0.000439
+  18     bwd_packet_length_max          flow_duration                          0.4312     0.015803
+  19     psh_flag_count                 fin_flag_count                         0.4295     0.000000
+  20     ack_flag_count                 fin_flag_count                         0.3987     0.003073
+
+  ✓ Saved 33 edges to dagma_dce_normal_specific_edges.csv
+
+📋 Feature Categories in Normal-Specific Edges:
+  Temporal       : 10 features ( 23.3%)
+    - active_max
+    - active_min
+    - bwd_iat_mean
+    ... and 7 more
+  Volume         : 12 features ( 27.9%)
+    - average_packet_size
+    - bwd_header_length
+    - fwd_header_length
+    ... and 9 more
+  Rate           :  1 features (  2.3%)
+    - fwd_packets_s
+  Statistical    : 10 features ( 23.3%)
+    - avg_bwd_segment_size
+    - bwd_packet_length_max
+    - bwd_packet_length_mean
+    ... and 7 more
+  Flags          :  7 features ( 16.3%)
+    - ack_flag_count
+    - ece_flag_count
+    - fin_flag_count
+    ... and 4 more
+  Network        :  2 features (  4.7%)
+    - destination_port
+    - init_win_bytes_backward
+  Other          :  1 features (  2.3%)
+    - act_data_pkt_fwd
+
+📈 WEIGHT CHANGES (common edges that change strength):
+================================================================================
+
+  Rank   Source                       Target                       Normal     Attack     Change    
+  ------ ---------------------------- ---------------------------- ---------- ---------- ----------
+  1      bwd_iat_min                  bwd_iat_std                     -1.4013    -0.6296     0.7718
+  2      idle_min                     idle_std                        -2.9688    -3.6258    -0.6570
+  3      idle_max                     idle_std                         3.1265     3.7339     0.6074
+  4      total_fwd_packets            subflow_fwd_packets              0.9853     0.3895    -0.5958
+  5      fwd_iat_min                  fwd_iat_std                     -0.8815    -1.2250    -0.3435
+  6      flow_iat_std                 bwd_iat_mean                     0.8368     0.5419    -0.2949
+  7      flow_iat_std                 flow_iat_min                    -0.7604    -1.0264    -0.2660
+  8      average_packet_size          fwd_packet_length_mean           0.9510     0.6972    -0.2538
+  9      packet_length_std            fwd_packet_length_std            0.6285     0.3884    -0.2402
+  10     active_min                   active_std                      -0.7155    -0.9547    -0.2392
+
+  ✓ Saved 55 weight changes to dagma_dce_weight_changes.csv
+
+🔗 ATTACK PROPAGATION CHAINS (full causal paths with edge labeling):
+================================================================================
+  Found 344 attack propagation chains (length 3-10 nodes)
+
+📊 Chain Composition:
+  Pure attack (100%):         21 chains (  6.1%)
+  Mostly attack (70-99%):     18 chains (  5.2%)
+  Mixed (30-69%):            151 chains ( 43.9%)
+  Mostly common (<30%):      154 chains ( 44.8%)
+
+📊 Chain Length Distribution:
+
+  Length     Count      Percentage  
+  ---------- ---------- ------------
+  3 nodes   43               12.5%
+  4 nodes   60               17.4%
+  5 nodes   73               21.2%
+  6 nodes   76               22.1%
+  7 nodes   51               14.8%
+  8 nodes   24                7.0%
+  9 nodes   13                3.8%
+  10 nodes   4                 1.2%
+
+  Chain Length Statistics:
+    Overall average:     5.51 nodes
+    Median length:       5 nodes
+    Range:               3-10 nodes
+    Pure attack avg:     3.95 nodes
+    Mixed chains avg:    4.64 nodes
+
+  🏆 Top 5 Longest Attack Propagation Chains:
+  1. [10 nodes, 7 attack, 2 common] total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → ... (2 more)
+  2. [10 nodes, 1 attack, 8 common] packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → ... (2 more)
+  3. [10 nodes, 2 attack, 7 common] packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → ... (2 more)
+  4. [10 nodes, 1 attack, 8 common] packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → ... (2 more)
+  5. [9 nodes, 6 attack, 2 common] total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → ... (1 more)
+
+  📌 Example Pure Attack Chain (100% attack edges):
+    subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets
+
+  📌 Example Mixed Propagation Chain:
+    packet_length_mean(C) → packet_length_std(C) → max_packet_length(A) → fwd_packet_length_mean(C) → min_packet_length(C) → ack_flag_count(A) → fwd_psh_flags(A) → syn_flag_count
+    Legend: (A)=attack edge, (C)=common edge
+
+  ✓ Saved all 344 chains to dagma_dce_attack_propagation_chains.csv
+  ✓ Saved chain length distribution to dagma_dce_chain_length_distribution.csv
+
+📋 FEATURE CATEGORIES IN ATTACK-SPECIFIC EDGES:
+================================================================================
+  Temporal       : 12 features ( 32.4%)
+    - bwd_iat_max
+    - bwd_iat_mean
+    - bwd_iat_min
+    - bwd_iat_std
+    - bwd_iat_total
+    ... and 7 more
+  Volume         : 10 features ( 27.0%)
+    - bwd_header_length
+    - fwd_header_length
+    - fwd_header_length_1
+    - subflow_bwd_bytes
+    - subflow_bwd_packets
+    ... and 5 more
+  Rate           :  2 features (  5.4%)
+    - down_up_ratio
+    - fwd_packets_s
+  Statistical    :  3 features (  8.1%)
+    - fwd_packet_length_mean
+    - max_packet_length
+    - packet_length_std
+  Flags          :  7 features ( 18.9%)
+    - ack_flag_count
+    - ece_flag_count
+    - fwd_psh_flags
+    - psh_flag_count
+    - rst_flag_count
+    ... and 2 more
+  Network        :  2 features (  5.4%)
+    - destination_port
+    - init_win_bytes_backward
+  Other          :  1 features (  2.7%)
+    - act_data_pkt_fwd
+
+📊 Creating visualizations...
+  ✓ Saved: results\dagma_dce_attack_specific.png
+  ✓ Saved: results\dagma_dce_normal_only.png
+
+================================================================================
+ALGORITHM COMPARISON
+================================================================================
+
+Metric                                   DAGMA                DAGMA-DCE           
+---------------------------------------- -------------------- --------------------
+Attack-specific edges                                     34                  25
+Normal-specific edges                                     42                  33
+Common edges                                              57                  55
+Attack-specific ratio (%)                              37.36               31.25
+Attack chains found                                     1702                 344
+Pure attack chains                                        44                  21
+Mixed chains                                            1212                 151
+Average chain length                                    7.33                5.51
+Longest chain (nodes)                                     11                  10
+
+================================================================================
+CHAIN LENGTH DISTRIBUTION COMPARISON
+================================================================================
+
+Length     DAGMA Count     DAGMA %      DCE Count       DCE %       
+---------- --------------- ------------ --------------- ------------
+3 nodes   74                     4.3%  43                    12.5%
+4 nodes   129                    7.6%  60                    17.4%
+5 nodes   184                   10.8%  73                    21.2%
+6 nodes   229                   13.5%  76                    22.1%
+7 nodes   260                   15.3%  51                    14.8%
+8 nodes   263                   15.5%  24                     7.0%
+9 nodes   238                   14.0%  13                     3.8%
+10 nodes   190                   11.2%  4                      1.2%
+11 nodes   135                    7.9%  0                      0.0%
+
+💡 Interpretation:
+  DAGMA finds longer chains on average (7.33 vs 5.51 nodes, +1.82)
+  → DAGMA may capture more complex, multi-hop attack propagation
+
+================================================================================
+SAVING SUMMARY
+================================================================================
+✓ Saved summary: attack_signature_summary.json
+
+================================================================================
+✅ ATTACK SIGNATURE ANALYSIS COMPLETE!
+================================================================================
+
+Output directory: results/
+
+Generated files:
+  For each algorithm (DAGMA, DAGMA-DCE):
+    Attack-Specific Edges:
+      - *_attack_edges_by_weight.csv (Method 1: ranked by causal strength)
+      - *_attack_edges_by_importance.csv (Method 2: ranked by network criticality)
+      - *_attack_edges_by_combined.csv (Method 3: ranked by combined score)
+    Normal-Specific Edges:
+      - *_normal_specific_edges.csv (edges that disappear, with categorization)
+    Common Edges:
+      - *_weight_changes.csv (weight changes for baseline edges)
+    Attack Chains:
+      - *_attack_propagation_chains.csv (full paths with edge labeling)
+      - *_chain_length_distribution.csv (chain length statistics)
+    Visualizations:
+      - *_attack_specific.png (top 50 attack signatures)
+      - *_normal_only.png (edges that disappear)
+  Overall:
+    - attack_signature_summary.json (summary statistics)
+    - analysis_log_20251207_002454.txt (complete analysis log)
+
+⏱️  Completed at: 2025-12-07 00:24:58
+================================================================================
+
+✓ Full analysis log saved to: results\analysis_log_20251207_002454.txt

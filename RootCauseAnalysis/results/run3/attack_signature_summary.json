@@ -1,0 +1,54 @@
+{
+  "analysis_type": "differential_causal_analysis",
+  "comparison": "Monday (normal) vs Thursday (attack)",
+  "ranking_methods": {
+    "weight": "Ranked by causal strength (absolute weight)",
+    "importance": "Ranked by betweenness centrality (network criticality)",
+    "combined": "Ranked by combined score (50% weight + 50% betweenness)"
+  },
+  "chain_analysis": "Full propagation chains with edge labeling (attack vs common)",
+  "algorithms": {
+    "DAGMA": {
+      "normal_graph": {
+        "nodes": 68,
+        "edges": 99
+      },
+      "attack_graph": {
+        "nodes": 68,
+        "edges": 91
+      },
+      "differential": {
+        "attack_specific_edges": 34,
+        "normal_specific_edges": 42,
+        "common_edges": 57,
+        "attack_specificity_pct": 37.362637362637365,
+        "attack_chains": 1702,
+        "pure_attack_chains": 44,
+        "mixed_chains": 1212,
+        "avg_chain_length": 7.334312573443008,
+        "max_chain_length": 11
+      }
+    },
+    "DAGMA-DCE": {
+      "normal_graph": {
+        "nodes": 68,
+        "edges": 88
+      },
+      "attack_graph": {
+        "nodes": 68,
+        "edges": 80
+      },
+      "differential": {
+        "attack_specific_edges": 25,
+        "normal_specific_edges": 33,
+        "common_edges": 55,
+        "attack_specificity_pct": 31.25,
+        "attack_chains": 344,
+        "pure_attack_chains": 21,
+        "mixed_chains": 151,
+        "avg_chain_length": 5.511627906976744,
+        "max_chain_length": 10
+      }
+    }
+  }
+}

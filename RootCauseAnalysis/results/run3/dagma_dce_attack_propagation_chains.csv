@@ -1,0 +1,345 @@
+chain_id,length,path,attack_edges,common_edges,attack_pct,edge_sequence,start_feature,end_feature
+1,10,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,7,2,77.77777777777779,"common,attack,attack,attack,attack,attack,attack,common,attack",total_length_of_bwd_packets,act_data_pkt_fwd
+2,10,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,8,11.11111111111111,"common,common,common,common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+3,10,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,7,22.22222222222222,"common,common,common,common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+4,10,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,8,11.11111111111111,"common,common,common,common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+5,9,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets,6,2,75.0,"common,attack,attack,attack,attack,attack,attack,common",total_length_of_bwd_packets,subflow_fwd_packets
+6,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+7,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+8,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+9,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,6,25.0,"common,common,common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+10,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,6,25.0,"common,common,common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+11,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+12,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+13,9,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+14,9,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_std,fwd_packets_s
+15,9,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,6,25.0,"common,common,common,common,common,common,attack,attack",packet_length_std,syn_flag_count
+16,9,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,7,12.5,"common,common,common,common,common,common,common,attack",packet_length_std,down_up_ratio
+17,9,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,7,1,87.5,"attack,attack,attack,attack,attack,attack,common,attack",subflow_bwd_bytes,act_data_pkt_fwd
+18,8,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets,6,1,85.71428571428571,"common,attack,attack,attack,attack,attack,attack",total_length_of_bwd_packets,total_fwd_packets
+19,8,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,6,14.285714285714285,"common,common,common,common,common,common,attack",max_packet_length,fwd_packets_s
+20,8,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,5,28.57142857142857,"common,common,common,common,common,attack,attack",max_packet_length,syn_flag_count
+21,8,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,6,14.285714285714285,"common,common,common,common,common,common,attack",max_packet_length,down_up_ratio
+22,8,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+23,8,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+24,8,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+25,8,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,2,5,28.57142857142857,"common,common,attack,common,common,common,attack",packet_length_mean,fwd_packets_s
+26,8,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,5,28.57142857142857,"common,common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+27,8,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,3,4,42.857142857142854,"common,common,attack,common,common,attack,attack",packet_length_mean,syn_flag_count
+28,8,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+29,8,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,2,5,28.57142857142857,"common,common,attack,common,common,common,attack",packet_length_mean,down_up_ratio
+30,8,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+31,8,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+32,8,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_std,fwd_psh_flags
+33,8,packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_std,fwd_packets_s
+34,8,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_std,fwd_packets_s
+35,8,packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,5,28.57142857142857,"common,common,common,common,common,attack,attack",packet_length_std,syn_flag_count
+36,8,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,5,28.57142857142857,"common,common,common,common,common,attack,attack",packet_length_std,syn_flag_count
+37,8,packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_std,down_up_ratio
+38,8,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_std,down_up_ratio
+39,8,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,6,14.285714285714285,"common,common,common,common,common,common,attack",packet_length_std,down_up_ratio
+40,8,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,6,1,85.71428571428571,"attack,attack,attack,attack,attack,common,attack",subflow_bwd_packets,act_data_pkt_fwd
+41,8,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets,6,1,85.71428571428571,"attack,attack,attack,attack,attack,attack,common",subflow_bwd_bytes,subflow_fwd_packets
+42,7,total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,5,1,83.33333333333334,"attack,attack,attack,attack,common,attack",total_backward_packets,act_data_pkt_fwd
+43,7,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length,5,1,83.33333333333334,"common,attack,attack,attack,attack,attack",total_length_of_bwd_packets,bwd_header_length
+44,7,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",bwd_packet_length_max,fwd_packets_s
+45,7,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",bwd_packet_length_max,syn_flag_count
+46,7,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",bwd_packet_length_max,down_up_ratio
+47,7,flow_iat_max → fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_total → flow_duration → fwd_iat_total,3,3,50.0,"common,attack,common,attack,attack,common",flow_iat_max,fwd_iat_total
+48,7,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,5,16.666666666666664,"common,common,common,common,common,attack",max_packet_length,fwd_psh_flags
+49,7,max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",max_packet_length,fwd_packets_s
+50,7,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",max_packet_length,fwd_packets_s
+51,7,max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",max_packet_length,syn_flag_count
+52,7,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",max_packet_length,syn_flag_count
+53,7,max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",max_packet_length,down_up_ratio
+54,7,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",max_packet_length,down_up_ratio
+55,7,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",max_packet_length,down_up_ratio
+56,7,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port,1,5,16.666666666666664,"common,common,attack,common,common,common",packet_length_mean,destination_port
+57,7,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+58,7,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,2,4,33.33333333333333,"common,common,attack,common,common,attack",packet_length_mean,fwd_psh_flags
+59,7,packet_length_mean → packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+60,7,packet_length_mean → packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+61,7,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+62,7,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,2,4,33.33333333333333,"common,attack,common,common,common,attack",packet_length_mean,fwd_packets_s
+63,7,packet_length_mean → average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,fwd_packets_s
+64,7,packet_length_mean → packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+65,7,packet_length_mean → packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+66,7,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+67,7,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,3,3,50.0,"common,attack,common,common,attack,attack",packet_length_mean,syn_flag_count
+68,7,packet_length_mean → average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",packet_length_mean,syn_flag_count
+69,7,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count,1,5,16.666666666666664,"common,common,attack,common,common,common",packet_length_mean,urg_flag_count
+70,7,packet_length_mean → packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+71,7,packet_length_mean → packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+72,7,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+73,7,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+74,7,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,2,4,33.33333333333333,"common,common,attack,common,common,attack",packet_length_mean,down_up_ratio
+75,7,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,2,4,33.33333333333333,"common,attack,common,common,common,attack",packet_length_mean,down_up_ratio
+76,7,packet_length_mean → average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,down_up_ratio
+77,7,packet_length_mean → packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → init_win_bytes_backward,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_mean,init_win_bytes_backward
+78,7,packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_std,fwd_psh_flags
+79,7,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_std,fwd_psh_flags
+80,7,packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_std,fwd_packets_s
+81,7,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,2,4,33.33333333333333,"common,attack,common,common,common,attack",packet_length_std,fwd_packets_s
+82,7,packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",packet_length_std,syn_flag_count
+83,7,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,3,3,50.0,"common,attack,common,common,attack,attack",packet_length_std,syn_flag_count
+84,7,packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_std,down_up_ratio
+85,7,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,2,4,33.33333333333333,"common,attack,common,common,common,attack",packet_length_std,down_up_ratio
+86,7,packet_length_std → max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_std,down_up_ratio
+87,7,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",packet_length_std,down_up_ratio
+88,7,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,5,16.666666666666664,"common,common,common,common,common,attack",avg_bwd_segment_size,fwd_packets_s
+89,7,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,4,33.33333333333333,"common,common,common,common,attack,attack",avg_bwd_segment_size,syn_flag_count
+90,7,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,5,16.666666666666664,"common,common,common,common,common,attack",avg_bwd_segment_size,down_up_ratio
+91,7,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets,5,1,83.33333333333334,"attack,attack,attack,attack,attack,common",subflow_bwd_packets,subflow_fwd_packets
+92,7,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets,6,0,100.0,"attack,attack,attack,attack,attack,attack",subflow_bwd_bytes,total_fwd_packets
+93,6,total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets,4,1,80.0,"attack,attack,attack,attack,common",total_backward_packets,subflow_fwd_packets
+94,6,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1,4,1,80.0,"common,attack,attack,attack,attack",total_length_of_bwd_packets,fwd_header_length_1
+95,6,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_max,fwd_psh_flags
+96,6,bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_max,fwd_packets_s
+97,6,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_max,fwd_packets_s
+98,6,bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",bwd_packet_length_max,syn_flag_count
+99,6,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",bwd_packet_length_max,syn_flag_count
+100,6,bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_max,down_up_ratio
+101,6,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_max,down_up_ratio
+102,6,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_max,down_up_ratio
+103,6,bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_mean,fwd_packets_s
+104,6,bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",bwd_packet_length_mean,syn_flag_count
+105,6,bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_mean,down_up_ratio
+106,6,bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_std,fwd_packets_s
+107,6,bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",bwd_packet_length_std,syn_flag_count
+108,6,bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",bwd_packet_length_std,down_up_ratio
+109,6,flow_iat_std → bwd_iat_mean → bwd_iat_min → bwd_iat_total → flow_duration → fwd_iat_total,2,3,40.0,"common,common,attack,attack,common",flow_iat_std,fwd_iat_total
+110,6,flow_iat_max → fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_total → flow_duration,3,2,60.0,"common,attack,common,attack,attack",flow_iat_max,flow_duration
+111,6,flow_iat_max → idle_max → bwd_iat_max → bwd_iat_total → flow_duration → fwd_iat_total,2,3,40.0,"common,common,attack,attack,common",flow_iat_max,fwd_iat_total
+112,6,flow_iat_max → fwd_iat_max → idle_max → idle_mean → idle_min → idle_std,1,4,20.0,"common,attack,common,common,common",flow_iat_max,idle_std
+113,6,fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_total → flow_duration → fwd_iat_total,3,2,60.0,"attack,common,attack,attack,common",fwd_iat_max,fwd_iat_total
+114,6,fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,4,1,80.0,"attack,attack,attack,common,attack",fwd_header_length,act_data_pkt_fwd
+115,6,max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",max_packet_length,fwd_psh_flags
+116,6,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",max_packet_length,fwd_psh_flags
+117,6,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,2,3,40.0,"attack,common,common,common,attack",max_packet_length,fwd_packets_s
+118,6,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,3,2,60.0,"attack,common,common,attack,attack",max_packet_length,syn_flag_count
+119,6,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,2,3,40.0,"attack,common,common,common,attack",max_packet_length,down_up_ratio
+120,6,max_packet_length → bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",max_packet_length,down_up_ratio
+121,6,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",max_packet_length,down_up_ratio
+122,6,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port,1,4,20.0,"common,attack,common,common,common",packet_length_mean,destination_port
+123,6,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → fwd_packet_length_min,1,4,20.0,"common,common,attack,common,common",packet_length_mean,fwd_packet_length_min
+124,6,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → bwd_packet_length_min,1,4,20.0,"common,common,attack,common,common",packet_length_mean,bwd_packet_length_min
+125,6,packet_length_mean → packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+126,6,packet_length_mean → packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+127,6,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+128,6,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,2,3,40.0,"common,attack,common,common,attack",packet_length_mean,fwd_psh_flags
+129,6,packet_length_mean → average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",packet_length_mean,fwd_psh_flags
+130,6,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,2,3,40.0,"common,attack,common,common,attack",packet_length_mean,fwd_packets_s
+131,6,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,3,2,60.0,"common,attack,common,attack,attack",packet_length_mean,syn_flag_count
+132,6,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count,1,4,20.0,"common,common,attack,common,common",packet_length_mean,ack_flag_count
+133,6,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count,1,4,20.0,"common,attack,common,common,common",packet_length_mean,urg_flag_count
+134,6,packet_length_mean → packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_mean,down_up_ratio
+135,6,packet_length_mean → packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_mean,down_up_ratio
+136,6,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_mean,down_up_ratio
+137,6,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,2,3,40.0,"common,attack,common,common,attack",packet_length_mean,down_up_ratio
+138,6,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,2,3,40.0,"common,attack,common,common,attack",packet_length_mean,down_up_ratio
+139,6,packet_length_mean → average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_mean,down_up_ratio
+140,6,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port,1,4,20.0,"common,attack,common,common,common",packet_length_std,destination_port
+141,6,packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",packet_length_std,fwd_psh_flags
+142,6,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,2,3,40.0,"common,attack,common,common,attack",packet_length_std,fwd_psh_flags
+143,6,packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",packet_length_std,fwd_packets_s
+144,6,packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",packet_length_std,fwd_packets_s
+145,6,packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",packet_length_std,fwd_packets_s
+146,6,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,2,3,40.0,"attack,common,common,common,attack",packet_length_std,fwd_packets_s
+147,6,packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",packet_length_std,syn_flag_count
+148,6,packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",packet_length_std,syn_flag_count
+149,6,packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",packet_length_std,syn_flag_count
+150,6,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,3,2,60.0,"attack,common,common,attack,attack",packet_length_std,syn_flag_count
+151,6,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count,1,4,20.0,"common,attack,common,common,common",packet_length_std,urg_flag_count
+152,6,packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_std,down_up_ratio
+153,6,packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_std,down_up_ratio
+154,6,packet_length_std → bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_std,down_up_ratio
+155,6,packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",packet_length_std,down_up_ratio
+156,6,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,2,3,40.0,"common,attack,common,common,attack",packet_length_std,down_up_ratio
+157,6,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,2,3,40.0,"attack,common,common,common,attack",packet_length_std,down_up_ratio
+158,6,packet_length_std → max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → init_win_bytes_backward,1,4,20.0,"common,common,common,common,attack",packet_length_std,init_win_bytes_backward
+159,6,average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",average_packet_size,fwd_packets_s
+160,6,average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",average_packet_size,syn_flag_count
+161,6,average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",average_packet_size,down_up_ratio
+162,6,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,4,20.0,"common,common,common,common,attack",avg_bwd_segment_size,fwd_psh_flags
+163,6,avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,4,20.0,"common,common,common,common,attack",avg_bwd_segment_size,fwd_packets_s
+164,6,avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,3,40.0,"common,common,common,attack,attack",avg_bwd_segment_size,syn_flag_count
+165,6,avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",avg_bwd_segment_size,down_up_ratio
+166,6,avg_bwd_segment_size → bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,4,20.0,"common,common,common,common,attack",avg_bwd_segment_size,down_up_ratio
+167,6,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets,5,0,100.0,"attack,attack,attack,attack,attack",subflow_bwd_packets,total_fwd_packets
+168,6,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length,5,0,100.0,"attack,attack,attack,attack,attack",subflow_bwd_bytes,bwd_header_length
+169,5,total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets,4,0,100.0,"attack,attack,attack,attack",total_backward_packets,total_fwd_packets
+170,5,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length,3,1,75.0,"common,attack,attack,attack",total_length_of_bwd_packets,fwd_header_length
+171,5,fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,3,25.0,"common,common,common,attack",fwd_packet_length_mean,fwd_packets_s
+172,5,fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,2,50.0,"common,common,attack,attack",fwd_packet_length_mean,syn_flag_count
+173,5,fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",fwd_packet_length_mean,down_up_ratio
+174,5,fwd_packet_length_std → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,3,25.0,"common,common,common,attack",fwd_packet_length_std,fwd_packets_s
+175,5,fwd_packet_length_std → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,2,50.0,"common,common,attack,attack",fwd_packet_length_std,syn_flag_count
+176,5,fwd_packet_length_std → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",fwd_packet_length_std,down_up_ratio
+177,5,bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",bwd_packet_length_max,fwd_psh_flags
+178,5,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",bwd_packet_length_max,fwd_psh_flags
+179,5,bwd_packet_length_max → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",bwd_packet_length_max,down_up_ratio
+180,5,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",bwd_packet_length_max,down_up_ratio
+181,5,bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",bwd_packet_length_mean,fwd_psh_flags
+182,5,bwd_packet_length_mean → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",bwd_packet_length_mean,down_up_ratio
+183,5,bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",bwd_packet_length_std,fwd_psh_flags
+184,5,bwd_packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,3,25.0,"common,common,common,attack",bwd_packet_length_std,fwd_packets_s
+185,5,bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,2,50.0,"common,common,attack,attack",bwd_packet_length_std,syn_flag_count
+186,5,bwd_packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",bwd_packet_length_std,down_up_ratio
+187,5,bwd_packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",bwd_packet_length_std,down_up_ratio
+188,5,flow_iat_std → bwd_iat_mean → bwd_iat_min → bwd_iat_total → flow_duration,2,2,50.0,"common,common,attack,attack",flow_iat_std,flow_duration
+189,5,flow_iat_std → bwd_iat_mean → bwd_iat_total → flow_duration → fwd_iat_total,2,2,50.0,"common,attack,attack,common",flow_iat_std,fwd_iat_total
+190,5,flow_iat_std → fwd_iat_mean → fwd_iat_min → fwd_iat_std → bwd_iat_std,3,1,75.0,"attack,attack,common,attack",flow_iat_std,bwd_iat_std
+191,5,flow_iat_max → idle_max → bwd_iat_max → bwd_iat_total → flow_duration,2,2,50.0,"common,common,attack,attack",flow_iat_max,flow_duration
+192,5,flow_iat_max → fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_total,2,2,50.0,"common,attack,common,attack",flow_iat_max,bwd_iat_total
+193,5,flow_iat_max → fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_std,1,3,25.0,"common,attack,common,common",flow_iat_max,bwd_iat_std
+194,5,flow_iat_max → fwd_iat_max → idle_max → idle_mean → idle_min,1,3,25.0,"common,attack,common,common",flow_iat_max,idle_min
+195,5,fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_total → flow_duration,3,1,75.0,"attack,common,attack,attack",fwd_iat_max,flow_duration
+196,5,fwd_iat_max → idle_max → idle_mean → idle_min → idle_std,1,3,25.0,"attack,common,common,common",fwd_iat_max,idle_std
+197,5,bwd_iat_mean → bwd_iat_min → bwd_iat_total → flow_duration → fwd_iat_total,2,2,50.0,"common,attack,attack,common",bwd_iat_mean,fwd_iat_total
+198,5,fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets,3,1,75.0,"attack,attack,attack,common",fwd_header_length,subflow_fwd_packets
+199,5,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → destination_port,1,3,25.0,"attack,common,common,common",max_packet_length,destination_port
+200,5,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,2,2,50.0,"attack,common,common,attack",max_packet_length,fwd_psh_flags
+201,5,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → urg_flag_count,1,3,25.0,"attack,common,common,common",max_packet_length,urg_flag_count
+202,5,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,2,2,50.0,"attack,common,common,attack",max_packet_length,down_up_ratio
+203,5,max_packet_length → bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → init_win_bytes_backward,1,3,25.0,"common,common,common,attack",max_packet_length,init_win_bytes_backward
+204,5,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count → destination_port,1,3,25.0,"common,attack,common,common",packet_length_mean,destination_port
+205,5,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → fwd_packet_length_min,1,3,25.0,"common,common,attack,common",packet_length_mean,fwd_packet_length_min
+206,5,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → fwd_packet_length_min,1,3,25.0,"common,attack,common,common",packet_length_mean,fwd_packet_length_min
+207,5,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → bwd_packet_length_min,1,3,25.0,"common,attack,common,common",packet_length_mean,bwd_packet_length_min
+208,5,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,2,2,50.0,"common,attack,common,attack",packet_length_mean,fwd_psh_flags
+209,5,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length,1,3,25.0,"common,common,attack,common",packet_length_mean,min_packet_length
+210,5,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length → ack_flag_count,1,3,25.0,"common,attack,common,common",packet_length_mean,ack_flag_count
+211,5,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count,1,3,25.0,"common,attack,common,common",packet_length_mean,urg_flag_count
+212,5,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,2,2,50.0,"common,attack,common,attack",packet_length_mean,down_up_ratio
+213,5,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean → avg_fwd_segment_size,1,3,25.0,"common,common,attack,common",packet_length_mean,avg_fwd_segment_size
+214,5,packet_length_mean → packet_length_std → bwd_packet_length_std → psh_flag_count → init_win_bytes_backward,1,3,25.0,"common,common,common,attack",packet_length_mean,init_win_bytes_backward
+215,5,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → destination_port,1,3,25.0,"attack,common,common,common",packet_length_std,destination_port
+216,5,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → fwd_packet_length_min,1,3,25.0,"common,attack,common,common",packet_length_std,fwd_packet_length_min
+217,5,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → bwd_packet_length_min,1,3,25.0,"common,attack,common,common",packet_length_std,bwd_packet_length_min
+218,5,packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",packet_length_std,fwd_psh_flags
+219,5,packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",packet_length_std,fwd_psh_flags
+220,5,packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",packet_length_std,fwd_psh_flags
+221,5,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,2,2,50.0,"attack,common,common,attack",packet_length_std,fwd_psh_flags
+222,5,packet_length_std → psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,2,2,50.0,"attack,common,common,attack",packet_length_std,fwd_packets_s
+223,5,packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,3,1,75.0,"attack,common,attack,attack",packet_length_std,syn_flag_count
+224,5,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count,1,3,25.0,"common,attack,common,common",packet_length_std,ack_flag_count
+225,5,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count,1,3,25.0,"attack,common,common,common",packet_length_std,urg_flag_count
+226,5,packet_length_std → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",packet_length_std,down_up_ratio
+227,5,packet_length_std → fwd_packet_length_std → min_packet_length → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",packet_length_std,down_up_ratio
+228,5,packet_length_std → bwd_packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",packet_length_std,down_up_ratio
+229,5,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,2,2,50.0,"attack,common,common,attack",packet_length_std,down_up_ratio
+230,5,packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,2,2,50.0,"attack,common,common,attack",packet_length_std,down_up_ratio
+231,5,psh_flag_count → min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,3,25.0,"common,common,common,attack",psh_flag_count,fwd_packets_s
+232,5,psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,2,50.0,"common,common,attack,attack",psh_flag_count,syn_flag_count
+233,5,psh_flag_count → min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",psh_flag_count,down_up_ratio
+234,5,average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",average_packet_size,fwd_psh_flags
+235,5,average_packet_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",average_packet_size,down_up_ratio
+236,5,avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,3,25.0,"common,common,common,attack",avg_bwd_segment_size,fwd_psh_flags
+237,5,avg_bwd_segment_size → fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,3,25.0,"common,common,common,attack",avg_bwd_segment_size,down_up_ratio
+238,5,fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,3,1,75.0,"attack,attack,common,attack",fwd_header_length_1,act_data_pkt_fwd
+239,5,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length,4,0,100.0,"attack,attack,attack,attack",subflow_bwd_packets,bwd_header_length
+240,5,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1,4,0,100.0,"attack,attack,attack,attack",subflow_bwd_bytes,fwd_header_length_1
+241,5,idle_max → bwd_iat_max → bwd_iat_total → flow_duration → fwd_iat_total,2,2,50.0,"common,attack,attack,common",idle_max,fwd_iat_total
+242,4,total_backward_packets → fwd_header_length → fwd_header_length_1 → bwd_header_length,3,0,100.0,"attack,attack,attack",total_backward_packets,bwd_header_length
+243,4,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets,2,1,66.66666666666666,"common,attack,attack",total_length_of_bwd_packets,total_backward_packets
+244,4,fwd_packet_length_mean → min_packet_length → ack_flag_count → fwd_psh_flags,1,2,33.33333333333333,"common,common,attack",fwd_packet_length_mean,fwd_psh_flags
+245,4,fwd_packet_length_mean → min_packet_length → ack_flag_count → down_up_ratio,1,2,33.33333333333333,"common,common,attack",fwd_packet_length_mean,down_up_ratio
+246,4,fwd_packet_length_std → min_packet_length → ack_flag_count → fwd_psh_flags,1,2,33.33333333333333,"common,common,attack",fwd_packet_length_std,fwd_psh_flags
+247,4,fwd_packet_length_std → min_packet_length → ack_flag_count → down_up_ratio,1,2,33.33333333333333,"common,common,attack",fwd_packet_length_std,down_up_ratio
+248,4,bwd_packet_length_max → bwd_packet_length_std → psh_flag_count → init_win_bytes_backward,1,2,33.33333333333333,"common,common,attack",bwd_packet_length_max,init_win_bytes_backward
+249,4,bwd_packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,1,2,33.33333333333333,"common,common,attack",bwd_packet_length_std,fwd_psh_flags
+250,4,bwd_packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,1,2,33.33333333333333,"common,common,attack",bwd_packet_length_std,down_up_ratio
+251,4,flow_iat_std → bwd_iat_mean → bwd_iat_total → flow_duration,2,1,66.66666666666666,"common,attack,attack",flow_iat_std,flow_duration
+252,4,flow_iat_std → fwd_iat_mean → flow_iat_mean → flow_iat_min,1,2,33.33333333333333,"attack,common,common",flow_iat_std,flow_iat_min
+253,4,flow_iat_std → fwd_iat_mean → fwd_iat_min → fwd_iat_std,2,1,66.66666666666666,"attack,attack,common",flow_iat_std,fwd_iat_std
+254,4,flow_iat_std → bwd_iat_mean → bwd_iat_min → bwd_iat_total,1,2,33.33333333333333,"common,common,attack",flow_iat_std,bwd_iat_total
+255,4,flow_iat_max → idle_max → bwd_iat_max → bwd_iat_total,1,2,33.33333333333333,"common,common,attack",flow_iat_max,bwd_iat_total
+256,4,flow_iat_max → fwd_iat_max → fwd_iat_std → bwd_iat_std,1,2,33.33333333333333,"common,common,attack",flow_iat_max,bwd_iat_std
+257,4,flow_iat_max → fwd_iat_max → idle_max → bwd_iat_max,1,2,33.33333333333333,"common,attack,common",flow_iat_max,bwd_iat_max
+258,4,flow_iat_max → fwd_iat_max → idle_max → idle_mean,1,2,33.33333333333333,"common,attack,common",flow_iat_max,idle_mean
+259,4,flow_iat_max → fwd_iat_max → idle_max → idle_std,1,2,33.33333333333333,"common,attack,common",flow_iat_max,idle_std
+260,4,fwd_iat_mean → fwd_iat_min → fwd_iat_std → bwd_iat_std,2,1,66.66666666666666,"attack,common,attack",fwd_iat_mean,bwd_iat_std
+261,4,fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_total,2,1,66.66666666666666,"attack,common,attack",fwd_iat_max,bwd_iat_total
+262,4,fwd_iat_max → idle_max → bwd_iat_max → bwd_iat_std,1,2,33.33333333333333,"attack,common,common",fwd_iat_max,bwd_iat_std
+263,4,fwd_iat_max → idle_max → idle_mean → idle_min,1,2,33.33333333333333,"attack,common,common",fwd_iat_max,idle_min
+264,4,bwd_iat_mean → bwd_iat_min → bwd_iat_total → flow_duration,2,1,66.66666666666666,"common,attack,attack",bwd_iat_mean,flow_duration
+265,4,bwd_iat_mean → bwd_iat_total → flow_duration → fwd_iat_total,2,1,66.66666666666666,"attack,attack,common",bwd_iat_mean,fwd_iat_total
+266,4,bwd_iat_max → bwd_iat_total → flow_duration → fwd_iat_total,2,1,66.66666666666666,"attack,attack,common",bwd_iat_max,fwd_iat_total
+267,4,bwd_iat_min → bwd_iat_total → flow_duration → fwd_iat_total,2,1,66.66666666666666,"attack,attack,common",bwd_iat_min,fwd_iat_total
+268,4,fwd_header_length → fwd_header_length_1 → bwd_header_length → total_fwd_packets,3,0,100.0,"attack,attack,attack",fwd_header_length,total_fwd_packets
+269,4,bwd_header_length → total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,2,1,66.66666666666666,"attack,common,attack",bwd_header_length,act_data_pkt_fwd
+270,4,min_packet_length → ack_flag_count → destination_port → fwd_packets_s,1,2,33.33333333333333,"common,common,attack",min_packet_length,fwd_packets_s
+271,4,min_packet_length → ack_flag_count → fwd_psh_flags → syn_flag_count,2,1,66.66666666666666,"common,attack,attack",min_packet_length,syn_flag_count
+272,4,min_packet_length → ack_flag_count → urg_flag_count → down_up_ratio,1,2,33.33333333333333,"common,common,attack",min_packet_length,down_up_ratio
+273,4,max_packet_length → fwd_packet_length_mean → min_packet_length → fwd_packet_length_min,1,2,33.33333333333333,"attack,common,common",max_packet_length,fwd_packet_length_min
+274,4,max_packet_length → fwd_packet_length_mean → min_packet_length → bwd_packet_length_min,1,2,33.33333333333333,"attack,common,common",max_packet_length,bwd_packet_length_min
+275,4,max_packet_length → fwd_packet_length_mean → min_packet_length → ack_flag_count,1,2,33.33333333333333,"attack,common,common",max_packet_length,ack_flag_count
+276,4,packet_length_mean → packet_length_std → max_packet_length → fwd_packet_length_mean,1,2,33.33333333333333,"common,common,attack",packet_length_mean,fwd_packet_length_mean
+277,4,packet_length_mean → packet_length_std → psh_flag_count → min_packet_length,1,2,33.33333333333333,"common,attack,common",packet_length_mean,min_packet_length
+278,4,packet_length_mean → packet_length_std → psh_flag_count → ack_flag_count,1,2,33.33333333333333,"common,attack,common",packet_length_mean,ack_flag_count
+279,4,packet_length_mean → packet_length_std → psh_flag_count → down_up_ratio,1,2,33.33333333333333,"common,attack,common",packet_length_mean,down_up_ratio
+280,4,packet_length_mean → packet_length_std → psh_flag_count → init_win_bytes_forward,1,2,33.33333333333333,"common,attack,common",packet_length_mean,init_win_bytes_forward
+281,4,packet_length_mean → packet_length_std → psh_flag_count → init_win_bytes_backward,2,1,66.66666666666666,"common,attack,attack",packet_length_mean,init_win_bytes_backward
+282,4,packet_length_std → psh_flag_count → ack_flag_count → destination_port,1,2,33.33333333333333,"attack,common,common",packet_length_std,destination_port
+283,4,packet_length_std → max_packet_length → fwd_packet_length_mean → fwd_packet_length_min,1,2,33.33333333333333,"common,attack,common",packet_length_std,fwd_packet_length_min
+284,4,packet_length_std → psh_flag_count → min_packet_length → fwd_packet_length_min,1,2,33.33333333333333,"attack,common,common",packet_length_std,fwd_packet_length_min
+285,4,packet_length_std → psh_flag_count → min_packet_length → bwd_packet_length_min,1,2,33.33333333333333,"attack,common,common",packet_length_std,bwd_packet_length_min
+286,4,packet_length_std → psh_flag_count → ack_flag_count → fwd_psh_flags,2,1,66.66666666666666,"attack,common,attack",packet_length_std,fwd_psh_flags
+287,4,packet_length_std → max_packet_length → fwd_packet_length_mean → min_packet_length,1,2,33.33333333333333,"common,attack,common",packet_length_std,min_packet_length
+288,4,packet_length_std → psh_flag_count → min_packet_length → ack_flag_count,1,2,33.33333333333333,"attack,common,common",packet_length_std,ack_flag_count
+289,4,packet_length_std → psh_flag_count → ack_flag_count → urg_flag_count,1,2,33.33333333333333,"attack,common,common",packet_length_std,urg_flag_count
+290,4,packet_length_std → psh_flag_count → ack_flag_count → down_up_ratio,2,1,66.66666666666666,"attack,common,attack",packet_length_std,down_up_ratio
+291,4,packet_length_std → max_packet_length → fwd_packet_length_mean → avg_fwd_segment_size,1,2,33.33333333333333,"common,attack,common",packet_length_std,avg_fwd_segment_size
+292,4,packet_length_std → bwd_packet_length_std → psh_flag_count → init_win_bytes_backward,1,2,33.33333333333333,"common,common,attack",packet_length_std,init_win_bytes_backward
+293,4,psh_flag_count → min_packet_length → ack_flag_count → fwd_psh_flags,1,2,33.33333333333333,"common,common,attack",psh_flag_count,fwd_psh_flags
+294,4,psh_flag_count → ack_flag_count → destination_port → fwd_packets_s,1,2,33.33333333333333,"common,common,attack",psh_flag_count,fwd_packets_s
+295,4,psh_flag_count → ack_flag_count → fwd_psh_flags → syn_flag_count,2,1,66.66666666666666,"common,attack,attack",psh_flag_count,syn_flag_count
+296,4,psh_flag_count → min_packet_length → ack_flag_count → down_up_ratio,1,2,33.33333333333333,"common,common,attack",psh_flag_count,down_up_ratio
+297,4,psh_flag_count → ack_flag_count → urg_flag_count → down_up_ratio,1,2,33.33333333333333,"common,common,attack",psh_flag_count,down_up_ratio
+298,4,fwd_header_length_1 → bwd_header_length → total_fwd_packets → subflow_fwd_packets,2,1,66.66666666666666,"attack,attack,common",fwd_header_length_1,subflow_fwd_packets
+299,4,subflow_bwd_packets → total_backward_packets → fwd_header_length → fwd_header_length_1,3,0,100.0,"attack,attack,attack",subflow_bwd_packets,fwd_header_length_1
+300,4,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets → fwd_header_length,3,0,100.0,"attack,attack,attack",subflow_bwd_bytes,fwd_header_length
+301,4,idle_max → bwd_iat_max → bwd_iat_total → flow_duration,2,1,66.66666666666666,"common,attack,attack",idle_max,flow_duration
+302,3,total_fwd_packets → subflow_fwd_packets → act_data_pkt_fwd,1,1,50.0,"common,attack",total_fwd_packets,act_data_pkt_fwd
+303,3,total_backward_packets → fwd_header_length → fwd_header_length_1,2,0,100.0,"attack,attack",total_backward_packets,fwd_header_length_1
+304,3,total_length_of_bwd_packets → subflow_bwd_bytes → subflow_bwd_packets,1,1,50.0,"common,attack",total_length_of_bwd_packets,subflow_bwd_packets
+305,3,bwd_packet_length_std → psh_flag_count → init_win_bytes_backward,1,1,50.0,"common,attack",bwd_packet_length_std,init_win_bytes_backward
+306,3,flow_iat_std → fwd_iat_mean → flow_iat_mean,1,1,50.0,"attack,common",flow_iat_std,flow_iat_mean
+307,3,flow_iat_std → fwd_iat_mean → fwd_iat_min,2,0,100.0,"attack,attack",flow_iat_std,fwd_iat_min
+308,3,flow_iat_std → bwd_iat_mean → bwd_iat_total,1,1,50.0,"common,attack",flow_iat_std,bwd_iat_total
+309,3,flow_iat_std → fwd_iat_std → bwd_iat_std,1,1,50.0,"common,attack",flow_iat_std,bwd_iat_std
+310,3,flow_iat_max → fwd_iat_max → idle_max,1,1,50.0,"common,attack",flow_iat_max,idle_max
+311,3,fwd_iat_mean → fwd_iat_min → fwd_iat_std,1,1,50.0,"attack,common",fwd_iat_mean,fwd_iat_std
+312,3,fwd_iat_max → fwd_iat_std → bwd_iat_std,1,1,50.0,"common,attack",fwd_iat_max,bwd_iat_std
+313,3,fwd_iat_max → idle_max → bwd_iat_max,1,1,50.0,"attack,common",fwd_iat_max,bwd_iat_max
+314,3,fwd_iat_max → idle_max → idle_mean,1,1,50.0,"attack,common",fwd_iat_max,idle_mean
+315,3,fwd_iat_max → idle_max → idle_std,1,1,50.0,"attack,common",fwd_iat_max,idle_std
+316,3,fwd_iat_min → fwd_iat_std → bwd_iat_std,1,1,50.0,"common,attack",fwd_iat_min,bwd_iat_std
+317,3,bwd_iat_total → flow_duration → fwd_iat_total,1,1,50.0,"attack,common",bwd_iat_total,fwd_iat_total
+318,3,bwd_iat_mean → bwd_iat_total → flow_duration,2,0,100.0,"attack,attack",bwd_iat_mean,flow_duration
+319,3,bwd_iat_mean → bwd_iat_min → bwd_iat_total,1,1,50.0,"common,attack",bwd_iat_mean,bwd_iat_total
+320,3,bwd_iat_max → bwd_iat_total → flow_duration,2,0,100.0,"attack,attack",bwd_iat_max,flow_duration
+321,3,bwd_iat_min → bwd_iat_total → flow_duration,2,0,100.0,"attack,attack",bwd_iat_min,flow_duration
+322,3,fwd_header_length → fwd_header_length_1 → bwd_header_length,2,0,100.0,"attack,attack",fwd_header_length,bwd_header_length
+323,3,bwd_header_length → total_fwd_packets → subflow_fwd_packets,1,1,50.0,"attack,common",bwd_header_length,subflow_fwd_packets
+324,3,min_packet_length → ack_flag_count → fwd_psh_flags,1,1,50.0,"common,attack",min_packet_length,fwd_psh_flags
+325,3,min_packet_length → ack_flag_count → down_up_ratio,1,1,50.0,"common,attack",min_packet_length,down_up_ratio
+326,3,max_packet_length → fwd_packet_length_mean → fwd_packet_length_min,1,1,50.0,"attack,common",max_packet_length,fwd_packet_length_min
+327,3,max_packet_length → fwd_packet_length_mean → min_packet_length,1,1,50.0,"attack,common",max_packet_length,min_packet_length
+328,3,max_packet_length → fwd_packet_length_mean → avg_fwd_segment_size,1,1,50.0,"attack,common",max_packet_length,avg_fwd_segment_size
+329,3,packet_length_mean → packet_length_std → psh_flag_count,1,1,50.0,"common,attack",packet_length_mean,psh_flag_count
+330,3,packet_length_std → max_packet_length → fwd_packet_length_mean,1,1,50.0,"common,attack",packet_length_std,fwd_packet_length_mean
+331,3,packet_length_std → psh_flag_count → min_packet_length,1,1,50.0,"attack,common",packet_length_std,min_packet_length
+332,3,packet_length_std → psh_flag_count → ack_flag_count,1,1,50.0,"attack,common",packet_length_std,ack_flag_count
+333,3,packet_length_std → psh_flag_count → down_up_ratio,1,1,50.0,"attack,common",packet_length_std,down_up_ratio
+334,3,packet_length_std → psh_flag_count → init_win_bytes_forward,1,1,50.0,"attack,common",packet_length_std,init_win_bytes_forward
+335,3,packet_length_std → psh_flag_count → init_win_bytes_backward,2,0,100.0,"attack,attack",packet_length_std,init_win_bytes_backward
+336,3,psh_flag_count → ack_flag_count → fwd_psh_flags,1,1,50.0,"common,attack",psh_flag_count,fwd_psh_flags
+337,3,psh_flag_count → ack_flag_count → down_up_ratio,1,1,50.0,"common,attack",psh_flag_count,down_up_ratio
+338,3,ack_flag_count → destination_port → fwd_packets_s,1,1,50.0,"common,attack",ack_flag_count,fwd_packets_s
+339,3,ack_flag_count → fwd_psh_flags → syn_flag_count,2,0,100.0,"attack,attack",ack_flag_count,syn_flag_count
+340,3,ack_flag_count → urg_flag_count → down_up_ratio,1,1,50.0,"common,attack",ack_flag_count,down_up_ratio
+341,3,fwd_header_length_1 → bwd_header_length → total_fwd_packets,2,0,100.0,"attack,attack",fwd_header_length_1,total_fwd_packets
+342,3,subflow_bwd_packets → total_backward_packets → fwd_header_length,2,0,100.0,"attack,attack",subflow_bwd_packets,fwd_header_length
+343,3,subflow_bwd_bytes → subflow_bwd_packets → total_backward_packets,2,0,100.0,"attack,attack",subflow_bwd_bytes,total_backward_packets
+344,3,idle_max → bwd_iat_max → bwd_iat_total,1,1,50.0,"common,attack",idle_max,bwd_iat_total
