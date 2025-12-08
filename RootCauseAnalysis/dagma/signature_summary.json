@@ -1,0 +1,114 @@
+{
+  "method": "dagma",
+  "attack_file": "/Users/shubhamkhatri/cs520-project/RootCauseAnalysis/dagma/dagma_adj_attack_weighted.csv",
+  "normal_file": "/Users/shubhamkhatri/cs520-project/RootCauseAnalysis/dagma/dagma_adj_normal_weighted.csv",
+  "thresholds": {
+    "min_attack_abs": 0.02,
+    "min_abs_diff": 0.01,
+    "min_ratio": 1.5
+  },
+  "n_total_pairs": 4556,
+  "n_selected": 35,
+  "top_edges_preview": [
+    {
+      "src": "fwd_iat_mean",
+      "dst": "fwd_iat_min",
+      "weight_attack": 1.0169,
+      "weight_normal": 0.0,
+      "abs_attack": 1.0169,
+      "abs_normal": 0.0,
+      "abs_diff": 1.0169,
+      "ratio": 101689999.99999999
+    },
+    {
+      "src": "flow_iat_std",
+      "dst": "fwd_iat_mean",
+      "weight_attack": 0.986,
+      "weight_normal": 0.0,
+      "abs_attack": 0.986,
+      "abs_normal": 0.0,
+      "abs_diff": 0.986,
+      "ratio": 98600000.0
+    },
+    {
+      "src": "fwd_packet_length_mean",
+      "dst": "avg_fwd_segment_size",
+      "weight_attack": 0.9799,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9799,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9799,
+      "ratio": 97990000.0
+    },
+    {
+      "src": "avg_bwd_segment_size",
+      "dst": "bwd_packet_length_mean",
+      "weight_attack": 0.9798,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9798,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9798,
+      "ratio": 97980000.0
+    },
+    {
+      "src": "total_length_of_bwd_packets",
+      "dst": "subflow_bwd_bytes",
+      "weight_attack": 0.979,
+      "weight_normal": 0.0,
+      "abs_attack": 0.979,
+      "abs_normal": 0.0,
+      "abs_diff": 0.979,
+      "ratio": 97900000.0
+    },
+    {
+      "src": "subflow_fwd_bytes",
+      "dst": "total_length_of_fwd_packets",
+      "weight_attack": 0.9785,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9785,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9785,
+      "ratio": 97850000.0
+    },
+    {
+      "src": "average_packet_size",
+      "dst": "fwd_packet_length_mean",
+      "weight_attack": 0.9698,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9698,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9698,
+      "ratio": 96980000.0
+    },
+    {
+      "src": "bwd_iat_total",
+      "dst": "flow_duration",
+      "weight_attack": 0.9446,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9446,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9446,
+      "ratio": 94460000.0
+    },
+    {
+      "src": "packet_length_mean",
+      "dst": "avg_bwd_segment_size",
+      "weight_attack": 0.9166,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9166,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9166,
+      "ratio": 91660000.0
+    },
+    {
+      "src": "packet_length_std",
+      "dst": "fwd_packet_length_mean",
+      "weight_attack": 0.8509,
+      "weight_normal": 0.0,
+      "abs_attack": 0.8509,
+      "abs_normal": 0.0,
+      "abs_diff": 0.8509,
+      "ratio": 85090000.0
+    }
+  ]
+}

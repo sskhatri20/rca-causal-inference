@@ -1,0 +1,114 @@
+{
+  "method": "dagma_dce",
+  "attack_file": "/Users/shubhamkhatri/cs520-project/RootCauseAnalysis/dagma_dce/dagma_dce_adj_attack_weighted.csv",
+  "normal_file": "/Users/shubhamkhatri/cs520-project/RootCauseAnalysis/dagma_dce/dagma_dce_adj_normal_weighted.csv",
+  "thresholds": {
+    "min_attack_abs": 0.01,
+    "min_abs_diff": 0.008,
+    "min_ratio": 1.4
+  },
+  "n_total_pairs": 4556,
+  "n_selected": 28,
+  "top_edges_preview": [
+    {
+      "src": "bwd_iat_mean",
+      "dst": "bwd_iat_total",
+      "weight_attack": 1.0355381059138258,
+      "weight_normal": 0.0,
+      "abs_attack": 1.0355381059138258,
+      "abs_normal": 0.0,
+      "abs_diff": 1.0355381059138258,
+      "ratio": 103553810.59138258
+    },
+    {
+      "src": "bwd_iat_min",
+      "dst": "bwd_iat_total",
+      "weight_attack": -1.0272111501227033,
+      "weight_normal": 0.0,
+      "abs_attack": 1.0272111501227033,
+      "abs_normal": 0.0,
+      "abs_diff": 1.0272111501227033,
+      "ratio": 102721115.01227032
+    },
+    {
+      "src": "fwd_psh_flags",
+      "dst": "syn_flag_count",
+      "weight_attack": 0.9899681388330472,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9899681388330472,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9899681388330472,
+      "ratio": 98996813.88330472
+    },
+    {
+      "src": "rst_flag_count",
+      "dst": "ece_flag_count",
+      "weight_attack": 0.9805473695135262,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9805473695135262,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9805473695135262,
+      "ratio": 98054736.95135261
+    },
+    {
+      "src": "fwd_iat_mean",
+      "dst": "fwd_iat_min",
+      "weight_attack": 0.9388776946485036,
+      "weight_normal": 0.0,
+      "abs_attack": 0.9388776946485036,
+      "abs_normal": 0.0,
+      "abs_diff": 0.9388776946485036,
+      "ratio": 93887769.46485035
+    },
+    {
+      "src": "flow_iat_std",
+      "dst": "fwd_iat_mean",
+      "weight_attack": 0.8722468673527191,
+      "weight_normal": 0.0,
+      "abs_attack": 0.8722468673527191,
+      "abs_normal": 0.0,
+      "abs_diff": 0.8722468673527191,
+      "ratio": 87224686.7352719
+    },
+    {
+      "src": "bwd_iat_total",
+      "dst": "flow_duration",
+      "weight_attack": 0.7901446484137216,
+      "weight_normal": 0.0,
+      "abs_attack": 0.7901446484137216,
+      "abs_normal": 0.0,
+      "abs_diff": 0.7901446484137216,
+      "ratio": 79014464.84137215
+    },
+    {
+      "src": "subflow_fwd_bytes",
+      "dst": "total_length_of_fwd_packets",
+      "weight_attack": 0.6053709176126406,
+      "weight_normal": 0.0,
+      "abs_attack": 0.6053709176126406,
+      "abs_normal": 0.0,
+      "abs_diff": 0.6053709176126406,
+      "ratio": 60537091.76126406
+    },
+    {
+      "src": "urg_flag_count",
+      "dst": "down_up_ratio",
+      "weight_attack": 0.5164362398554689,
+      "weight_normal": 0.0,
+      "abs_attack": 0.5164362398554689,
+      "abs_normal": 0.0,
+      "abs_diff": 0.5164362398554689,
+      "ratio": 51643623.985546894
+    },
+    {
+      "src": "psh_flag_count",
+      "dst": "init_win_bytes_backward",
+      "weight_attack": 0.5104212542025502,
+      "weight_normal": 0.0,
+      "abs_attack": 0.5104212542025502,
+      "abs_normal": 0.0,
+      "abs_diff": 0.5104212542025502,
+      "ratio": 51042125.42025502
+    }
+  ]
+}
